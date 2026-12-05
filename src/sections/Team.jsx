@@ -15,7 +15,8 @@ const bgColors = [
 
 const TeamMember = ({ member, index }) => {
   const [imgError, setImgError] = useState(false);
-  const initials = member.name.charAt(0);
+  const isPlaceholder = member.name.startsWith('[');
+  const initials = isPlaceholder ? '?' : member.name.charAt(0);
   const colorClass = bgColors[index % bgColors.length];
 
   return (
@@ -37,7 +38,9 @@ const TeamMember = ({ member, index }) => {
           </div>
         )}
       </div>
-      <h3 className="font-poppins text-lg font-bold text-navy">{member.name}</h3>
+      <h3 className="font-poppins text-lg font-bold text-navy">
+        {isPlaceholder ? <span className="text-body-gray italic text-base">Photo coming soon</span> : member.name}
+      </h3>
       <p className="text-sm text-pink-brand font-medium mt-1">{member.role}</p>
       {member.linkedin && (
         <a 

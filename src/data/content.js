@@ -48,64 +48,78 @@ export const whatWeDoCards = [
 // ---------- Events ----------
 export const events = [
   {
-    title: "[Event Name]",
-    date: "March 2026",
+    title: "Cyber Survivor",
+    date: "Tech Tatva 2024",
     description:
-      "[Short 1–2 sentence description of the event. Replace this placeholder with actual event details.]",
-    image: "/images/events/event-1.jpg",
-    category: "Workshop",
-    status: "upcoming", // "upcoming" | "past"
-  },
-  {
-    title: "[Event Name]",
-    date: "January 2026",
-    description:
-      "[Short 1–2 sentence description of the event. Replace this placeholder with actual event details.]",
-    image: "/images/events/event-2.jpg",
-    category: "Panel Discussion",
+      "A high-stakes cybersecurity challenge hosted during MIT Manipal's Tech Tatva fest. Spanning two thrilling days, the game drew 170+ registrations and tested participants' skills in real-world cyber scenarios.",
+    image: "/images/events/TechTatva.jpg",
+    category: "Cybersecurity",
     status: "past",
   },
   {
-    title: "[Event Name]",
-    date: "November 2025",
+    title: "GitHub Workshop",
+    date: "2024",
     description:
-      "[Short 1–2 sentence description of the event. Replace this placeholder with actual event details.]",
-    image: "/images/events/event-3.jpg",
-    category: "Community Meetup",
+      "A hands-on workshop introducing students to version control, Git fundamentals, and collaborative development using GitHub — equipping them with essential tools for modern software development.",
+    image: "/images/events/Github.jpeg",
+    category: "Workshop",
+    status: "past",
+  },
+  {
+    title: "Python Voice Craft",
+    date: "2024",
+    description:
+      "An interactive workshop exploring the intersection of Python programming and voice-based applications, helping participants build creative projects using speech and automation tools.",
+    image: "/images/events/Pythonvoicecraft.jpeg",
+    category: "Workshop",
     status: "past",
   },
 ];
 
 // ---------- Team Members ----------
+// Photos: place photos in /public/images/board members/ and update image paths below.
+// Leave image as "" to show the initials placeholder automatically.
 export const teamMembers = [
   {
-    name: "[Board Member Name]",
+    name: "[President Name]",
     role: "President",
-    image: "/images/team/member-1.jpg",
-    linkedin: "", // e.g. "https://linkedin.com/in/username"
+    image: "/images/board members/President.jpeg",
+    linkedin: "",
   },
   {
-    name: "[Board Member Name]",
+    name: "[Vice President Name]",
     role: "Vice President",
-    image: "/images/team/member-2.jpg",
+    image: "/images/board members/Vicepresident.jpeg",
     linkedin: "",
   },
   {
-    name: "[Board Member Name]",
-    role: "Technical Head",
-    image: "/images/team/member-3.jpg",
+    name: "[Vice President Name]",
+    role: "Vice President",
+    image: "",
     linkedin: "",
   },
   {
-    name: "[Board Member Name]",
-    role: "Public Relations & Outreach",
-    image: "/images/team/member-4.jpg",
+    name: "[General Secretary Name]",
+    role: "General Secretary",
+    image: "",
     linkedin: "",
   },
   {
-    name: "[Board Member Name]",
-    role: "Social Media & Design",
-    image: "/images/team/member-5.jpg",
+    name: "[Web Dev Head Name]",
+    role: "Web Dev Head",
+    image: "",
+    linkedin: "",
+  },
+  {
+    name: "[AIML Head Name]",
+    role: "AIML Head",
+    image: "/images/board members/ai_ml.jpeg",
+    linkedin: "",
+  },
+  {
+    name: "[PR & Outreach Name]",
+    role: "PR & Social Media Outreach",
+    image: "",
     linkedin: "",
   },
 ];
