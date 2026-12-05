@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== Base Styles ===== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    @apply text-body-gray bg-white antialiased;
+  }
+
+  /* Respect reduced motion preference */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ===== Component Styles ===== */
+@layer components {
+  /* Neubrutalist card */
+  .card-brutal {
+    @apply bg-white border-3 border-dark rounded-2xl shadow-brutal 
+           transition-all duration-200 ease-out;
+  }
+
+  .card-brutal:hover {
+    @apply -translate-x-0.5 -translate-y-1 shadow-brutal-hover;
+  }
+
+  /* Neubrutalist button - primary */
+  .btn-brutal-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-pink-brand text-white font-inter font-bold
+           px-7 py-3.5 rounded-xl
+           border-3 border-dark shadow-brutal-sm
+           transition-all duration-150 ease-out
+           hover:-translate-y-0.5 hover:shadow-brutal
+           active:translate-x-0.5 active:translate-y-0.5 active:shadow-brutal-active
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-brand focus-visible:ring-offset-2;
+  }
+
+  /* Neubrutalist button - secondary */
+  .btn-brutal-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white text-dark font-inter font-bold
+           px-7 py-3.5 rounded-xl
+           border-3 border-dark shadow-brutal-sm
+           transition-all duration-150 ease-out
+           hover:-translate-y-0.5 hover:shadow-brutal hover:bg-light-bg
+           active:translate-x-0.5 active:translate-y-0.5 active:shadow-brutal-active
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dark focus-visible:ring-offset-2;
+  }
+
+  /* Section container */
+  .section-container {
+    @apply max-w-7xl mx-auto px-5 sm:px-6 lg:px-8;
+  }
+
+  /* Scroll reveal animation trigger */
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  }
+
+  .scroll-reveal.revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Utility Styles ===== */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ===== Scrollbar styling ===== */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0F2;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E0;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #A0AEC0;
+}
+
+/* ===== Selection color ===== */
+::selection {
+  background-color: #E61E4D;
+  color: white;
+}
