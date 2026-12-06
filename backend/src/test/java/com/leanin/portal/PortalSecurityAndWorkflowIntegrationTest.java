@@ -51,8 +51,10 @@ class PortalSecurityAndWorkflowIntegrationTest {
         Cookie[] adminCookies = loginAndGetCookies("admin@test.leanin.org", "TestAdminPassword123!");
 
         // 2. Create two domains: Web Dev & AIML
-        UUID webDomainId = createDomain(adminCookies, "Web Development", "pink-brand");
-        UUID aimlDomainId = createDomain(adminCookies, "AI & ML", "blue-accent");
+        String webDomainName = "Test Web Development";
+        String aimlDomainName = "Test AI & ML";
+        UUID webDomainId = createDomain(adminCookies, webDomainName, "pink-brand");
+        UUID aimlDomainId = createDomain(adminCookies, aimlDomainName, "blue-accent");
 
         // 3. Create two students: Alice (assigned only to Web Dev) & Bob (assigned only to AIML)
         UUID aliceId = createStudent(adminCookies, "alice@learner.mit.edu", "Alice Sharma", "220911001", "StudentPass1!", webDomainId);
@@ -89,7 +91,7 @@ class PortalSecurityAndWorkflowIntegrationTest {
         mockMvc.perform(get("/api/v1/domains").cookie(aliceCookies))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.length()").value(1))
-            .andExpect(jsonPath("$[0].name").value("Web Development"));
+            .andExpect(jsonPath("$[0].name").value(webDomainName));
 
         // Alice CANNOT browse AIML folders or resources -> 403
         mockMvc.perform(get("/api/v1/domains/" + aimlDomainId + "/folders").cookie(aliceCookies))

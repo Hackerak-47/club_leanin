@@ -52,7 +52,7 @@ describe('LoginPage', () => {
     fireEvent.change(screen.getByLabelText(/Password/i), {
       target: { value: 'Secret123!' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /Sign In to Portal/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Sign in/i }));
 
     await waitFor(() => {
       expect(screen.getByText('Student Portal Home')).toBeInTheDocument();
