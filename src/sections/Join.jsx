@@ -8,29 +8,28 @@ import { Send, Mail } from 'lucide-react';
 import { InstagramIcon as Instagram, LinkedinIcon as Linkedin } from '../components/SocialIcons';
 
 const Join = () => {
-  const revealRef = useScrollReveal();
+  const { ref, isRevealed } = useScrollReveal();
 
   return (
-    <section id="join" className="bg-navy py-24 md:py-32 text-white" ref={revealRef}>
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <SectionHeading 
-          title="Want to Be Part of Lean In?" 
-          light={true} 
+    <section id="join" className="bg-navy py-24 md:py-32 text-white" ref={ref}>
+      <div className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 transition-all duration-700 ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <SectionHeading
+          title="Want to Be Part of Lean In?"
+          light={true}
         />
         <p className="text-lg text-white/80 max-w-2xl mx-auto text-center mb-12 mt-4">
           Whether you want to learn something new, meet people, contribute to the community, or simply see what Lean In is about, we'd love to hear from you.
         </p>
 
         <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto mt-12">
-          {/* Left side (form) */}
           <div>
             <Card className="p-8 bg-white" hover={false}>
               <form action={`mailto:${CONTACT_EMAIL}`} method="POST" encType="text/plain">
                 <div className="mb-5">
                   <label htmlFor="name" className="text-sm font-bold text-navy mb-2 block">Name</label>
-                  <input 
-                    type="text" 
-                    id="name" 
+                  <input
+                    type="text"
+                    id="name"
                     name="name"
                     required
                     className="w-full px-4 py-3 border-3 border-dark rounded-xl font-inter text-dark placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-brand focus:border-pink-brand transition-colors bg-white"
@@ -39,9 +38,9 @@ const Join = () => {
                 </div>
                 <div className="mb-5">
                   <label htmlFor="email" className="text-sm font-bold text-navy mb-2 block">Email</label>
-                  <input 
-                    type="email" 
-                    id="email" 
+                  <input
+                    type="email"
+                    id="email"
                     name="email"
                     required
                     className="w-full px-4 py-3 border-3 border-dark rounded-xl font-inter text-dark placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-pink-brand focus:border-pink-brand transition-colors bg-white"
@@ -50,8 +49,8 @@ const Join = () => {
                 </div>
                 <div className="mb-5">
                   <label htmlFor="message" className="text-sm font-bold text-navy mb-2 block">Message</label>
-                  <textarea 
-                    id="message" 
+                  <textarea
+                    id="message"
                     name="message"
                     required
                     rows="4"
@@ -66,10 +65,9 @@ const Join = () => {
             </Card>
           </div>
 
-          {/* Right side (contact info) */}
           <div className="flex flex-col justify-center">
             <h3 className="font-poppins text-xl font-bold text-white mb-6">Or reach out directly</h3>
-            
+
             <div className="flex items-center gap-4 bg-white/10 rounded-xl p-4 border-2 border-white/20 mb-4 transition-colors hover:bg-white/20">
               <div className="text-pink-brand bg-white p-2 rounded-lg border-2 border-dark shadow-brutal-sm">
                 <Mail size={24} />

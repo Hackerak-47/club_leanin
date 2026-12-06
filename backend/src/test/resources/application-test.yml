@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:leanin_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+  flyway:
+    enabled: false
+
+app:
+  jwt:
+    secret: test-secret-key-must-be-at-least-64-characters-long-for-hmac-sha-256-signing
+  cookie:
+    secure: false
+    same-site: Lax
+  r2:
+    enabled: false
+    local-fallback-dir: ${java.io.tmpdir}/leanin-test-storage
+  email:
+    enabled: false
+  seed:
+    admin-email: admin@test.leanin.org
+    admin-password: TestAdminPassword123!
+    admin-name: Test Admin

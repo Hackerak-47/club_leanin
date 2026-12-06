@@ -5,7 +5,7 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 import { faqItems } from '../data/content';
 
 const FAQ = () => {
-  const revealRef = useScrollReveal();
+  const { ref, isRevealed } = useScrollReveal();
   const [openIndex, setOpenIndex] = useState(null);
 
   const handleToggle = (index) => {
@@ -13,15 +13,14 @@ const FAQ = () => {
   };
 
   return (
-    <section id="faq" className="bg-light-bg py-24 md:py-32" ref={revealRef}>
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <SectionHeading 
-          title="Frequently Asked Questions" 
-        />
+    <section id="faq" className="bg-light-bg py-24 md:py-32" ref={ref}>
+      <div className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 transition-all duration-700 ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <SectionHeading title="Frequently Asked Questions" />
         <div className="max-w-2xl mx-auto mt-12 space-y-4">
           {faqItems.map((item, index) => (
-            <FAQItem 
+            <FAQItem
               key={index}
+              index={index}
               question={item.question}
               answer={item.answer}
               isOpen={openIndex === index}

@@ -20,15 +20,15 @@ const TeamMember = ({ member, index }) => {
   const colorClass = bgColors[index % bgColors.length];
 
   return (
-    <Card 
-      className="p-6 text-center w-full sm:w-56 transition-all duration-200 hover:-translate-y-1 hover:rotate-1 hover:shadow-brutal-hover bg-white" 
+    <Card
+      className="p-6 text-center w-full sm:w-56 transition-all duration-200 hover:-translate-y-1 hover:rotate-1 hover:shadow-brutal-hover bg-white"
       hover={false}
     >
       <div className="w-28 h-28 mx-auto rounded-full border-3 border-dark overflow-hidden mb-4 bg-light-bg flex items-center justify-center shadow-brutal-sm">
         {!imgError && member.image ? (
-          <img 
-            src={member.image} 
-            alt={member.name} 
+          <img
+            src={member.image}
+            alt={member.name}
             className="w-full h-full object-cover"
             onError={() => setImgError(true)}
           />
@@ -43,10 +43,10 @@ const TeamMember = ({ member, index }) => {
       </h3>
       <p className="text-sm text-pink-brand font-medium mt-1">{member.role}</p>
       {member.linkedin && (
-        <a 
-          href={member.linkedin} 
-          target="_blank" 
-          rel="noopener noreferrer" 
+        <a
+          href={member.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center justify-center mt-3 text-body-gray hover:text-pink-brand transition-colors"
           aria-label={`${member.name}'s LinkedIn`}
         >
@@ -58,18 +58,18 @@ const TeamMember = ({ member, index }) => {
 };
 
 const Team = () => {
-  const revealRef = useScrollReveal();
+  const { ref, isRevealed } = useScrollReveal();
 
   return (
-    <section id="team" className="bg-white py-24 md:py-32" ref={revealRef}>
-      <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
-        <SectionHeading 
-          title="Meet the Team" 
-          subtitle="A small team working together to build a meaningful community at MIT Manipal." 
+    <section id="team" className="bg-white py-24 md:py-32" ref={ref}>
+      <div className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 transition-all duration-700 ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+        <SectionHeading
+          title="Meet the Team"
+          subtitle="A small team working together to build a meaningful community at MIT Manipal."
         />
         <div className="mt-16 flex flex-wrap justify-center gap-8">
           {teamMembers.map((member, idx) => (
-            <TeamMember key={member.name} member={member} index={idx} />
+            <TeamMember key={`${member.role}-${idx}`} member={member} index={idx} />
           ))}
         </div>
       </div>

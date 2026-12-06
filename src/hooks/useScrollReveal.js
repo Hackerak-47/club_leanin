@@ -44,8 +44,10 @@ export function useScrollReveal(threshold = 0.15) {
  */
 export function useActiveSection(sectionIds) {
   const [activeId, setActiveId] = useState('');
+  const idsKey = sectionIds.join(',');
 
   useEffect(() => {
+    const ids = idsKey.split(',').filter(Boolean);
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -57,13 +59,13 @@ export function useActiveSection(sectionIds) {
       { threshold: 0.3, rootMargin: '-80px 0px -40% 0px' }
     );
 
-    sectionIds.forEach((id) => {
+    ids.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, [sectionIds]);
+  }, [idsKey]);
 
   return activeId;
 }

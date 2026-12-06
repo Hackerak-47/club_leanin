@@ -12,6 +12,17 @@ dist
 dist-ssr
 *.local
 
+# Environment & local storage
+.env
+.env.*
+!.env.example
+.local-storage
+backend/.local-storage
+
+# Maven / Java
+backend/target/
+*.jar
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
