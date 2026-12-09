@@ -108,7 +108,7 @@ export const AdminQueriesPage: React.FC = () => {
                     <span
                       className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded border border-dark ${
                         q.status === 'RESOLVED'
-                          ? 'bg-blue-accent text-dark'
+                          ? 'bg-pink-brand/15 text-pink-brand'
                           : 'bg-yellow-accent text-dark'
                       }`}
                     >
@@ -150,7 +150,7 @@ export const AdminQueriesPage: React.FC = () => {
                     onClick={() => handleToggleStatus(selected)}
                     className={`px-4 py-2 rounded-xl border-2 border-dark text-xs font-bold shadow-brutal-sm ${
                       selected.status === 'OPEN'
-                        ? 'bg-blue-accent text-dark'
+                        ? 'bg-pink-brand/15 text-pink-brand'
                         : 'bg-yellow-accent text-dark'
                     }`}
                   >

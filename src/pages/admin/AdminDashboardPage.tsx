@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { BarChart3, CheckCircle2, Download, Eye, FileText, Layers, MessageSquare, Users } from 'lucide-react';
 import { PortalLayout } from '../../components/portal/PortalLayout';
+import { PortalWaveLines } from '../../components/portal/PortalWaveBackdrop';
 import { analyticsApi } from '../../services/portalApi';
 import type { AnalyticsOverview } from '../../types/portal';
 
@@ -22,14 +23,15 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <PortalLayout>
       <div className="space-y-8">
-        <div>
-          <span className="inline-block bg-yellow-accent text-dark text-xs font-bold px-3 py-1 rounded-lg border-2 border-dark mb-2">
+        <div className="portal-admin-banner relative overflow-hidden rounded-3xl border-3 border-dark bg-navy p-6 text-white shadow-brutal-sm sm:p-8">
+          <div className="portal-hero-wave-art" aria-hidden="true"><PortalWaveLines /></div>
+          <span className="relative z-10 inline-block bg-yellow-accent text-dark text-xs font-bold px-3 py-1 rounded-lg border-2 border-dark mb-2">
             PORTAL ANALYTICS
           </span>
-          <h1 className="font-poppins text-2xl sm:text-3xl font-black text-navy">
+          <h1 className="relative z-10 font-poppins text-2xl sm:text-3xl font-black text-white">
             Admin Overview
           </h1>
-          <p className="text-sm text-body-gray mt-1">
+          <p className="relative z-10 text-sm text-white/75 mt-1">
             Monitor active members, domain engagement, resource downloads, and query resolution.
           </p>
         </div>
@@ -60,8 +62,8 @@ export const AdminDashboardPage: React.FC = () => {
               <div className="bg-white border-3 border-dark rounded-2xl shadow-brutal-sm p-5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="text-xs font-bold uppercase text-body-gray">Domains & Materials</span>
-                  <div className="w-9 h-9 rounded-lg bg-blue-accent border-2 border-dark flex items-center justify-center">
-                    <Layers size={18} className="text-dark" />
+                  <div className="w-9 h-9 rounded-lg bg-pink-brand/15 border-2 border-dark flex items-center justify-center">
+                    <Layers size={18} className="text-pink-brand" />
                   </div>
                 </div>
                 <div className="font-poppins text-3xl font-black text-navy">

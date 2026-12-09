@@ -32,90 +32,151 @@
 
 /* ===== Component Styles ===== */
 @layer components {
-  .scroll-water-vessel {
+  .site-wave-shell {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    background: #fff;
+  }
+
+  .scroll-wave-scene {
     position: fixed;
-    z-index: 45;
-    left: clamp(14px, 1.6vw, 28px);
-    top: 50%;
-    width: 24px;
-    height: min(42vh, 340px);
-    transform: translateY(-50%);
+    z-index: 0;
+    inset: 0;
     overflow: hidden;
-    border: 2px solid #08060d;
-    border-radius: 999px;
-    background: rgba(255, 240, 242, 0.78);
-    box-shadow: 4px 4px 0 #08060d;
+    background: #fff;
     pointer-events: none;
   }
 
-  .scroll-water-level {
+  .scroll-wave-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-copy-veil {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .hero-copy-veil::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -1.5rem -1.75rem;
+    border-radius: 2rem;
+    background: radial-gradient(ellipse at 42% 48%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.94) 66%, rgba(255, 255, 255, 0) 100%);
+    pointer-events: none;
+  }
+
+  .scroll-wave-layer {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .scroll-wave-layer-back {
+    animation: wave-drift 18s ease-in-out infinite alternate;
+  }
+
+  .scroll-wave-layer-mid {
+    animation: wave-drift 14s ease-in-out -5s infinite alternate-reverse;
+  }
+
+  .scroll-wave-layer-front {
+    animation: wave-drift 21s ease-in-out -8s infinite alternate;
+  }
+
+  .site-wave-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .site-wave-pink-section {
+    background-color: rgba(255, 240, 242, 0.82);
+  }
+
+  .site-wave-white-section {
+    background-color: rgba(255, 255, 255, 0.82);
+  }
+
+  .site-wave-dark-section {
+    background-color: rgba(26, 26, 46, 0.985);
+  }
+
+  .portal-theme-shell {
+    position: relative;
+    isolation: isolate;
+    overflow-x: clip;
+    background: linear-gradient(135deg, #fffafb 0%, #fff4f6 52%, #fffafb 100%);
+  }
+
+  .portal-wave-backdrop {
+    position: fixed;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .portal-wave-lines {
     position: absolute;
     display: block;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    background: linear-gradient(180deg, #f34c70 0%, #E61E4D 100%);
-    transition: height 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    width: 106%;
+    height: 106%;
+    left: -3%;
+    top: -3%;
+    color: #E61E4D;
+    fill: none;
+    transition: transform 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    will-change: transform;
   }
 
-  .scroll-water-level::after {
-    content: '';
+  .portal-wave-background-lines {
+    opacity: 0.36;
+  }
+
+  .portal-wave-line {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-opacity: 0.62;
+  }
+
+  .portal-wave-line-0 {
+    animation: portal-wave-flow 15s ease-in-out infinite alternate;
+  }
+
+  .portal-wave-line-1 {
+    animation: portal-wave-flow 19s ease-in-out -6s infinite alternate-reverse;
+  }
+
+  .portal-wave-line-2 {
+    animation: portal-wave-flow 23s ease-in-out -10s infinite alternate;
+  }
+
+  .portal-theme-content {
+    position: relative;
+    z-index: 10;
+  }
+
+  .portal-hero-wave-art {
     position: absolute;
-    top: -7px;
-    left: -25%;
-    width: 150%;
-    height: 14px;
-    border-radius: 50%;
-    background: #f34c70;
-    animation: water-surface 1.8s ease-in-out infinite alternate;
-  }
-
-  .scroll-water-mobile-track {
-    display: none;
-  }
-
-  .hero-photo-drift {
-    animation: photo-drift 16s ease-in-out infinite alternate;
-  }
-
-  .hero-image-frame {
-    --pointer-x: 50%;
-    --pointer-y: 50%;
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    transform: perspective(1100px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    transition: transform 180ms ease-out;
-    transform-style: preserve-3d;
-  }
-
-  .hero-image-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 15;
+    z-index: 0;
+    top: 0;
+    right: -10%;
+    width: 72%;
+    height: 100%;
+    overflow: hidden;
+    color: #FF9AB2;
+    opacity: 0.46;
     pointer-events: none;
-    background: radial-gradient(circle at var(--pointer-x) var(--pointer-y), rgba(255, 255, 255, 0.14), transparent 38%);
-    opacity: 0;
-    transition: opacity 180ms ease-out;
+    mask-image: linear-gradient(90deg, transparent 0%, #000 34%, #000 100%);
   }
 
-  @media (hover: hover) and (pointer: fine) {
-    .hero-image-frame:hover::after {
-      opacity: 1;
-    }
-  }
-
-  .hero-buoy {
-    animation: buoy 4.8s ease-in-out infinite alternate;
-  }
-
-  .hero-buoy-late {
-    animation-delay: -1.7s;
-  }
-
-  .hero-buoy-slower {
-    animation-duration: 6s;
-    animation-delay: -2.4s;
+  .portal-hero-wave-art .portal-wave-lines {
+    width: 100%;
+    height: 100%;
+    inset: 0;
   }
 
   /* Neubrutalist card */
@@ -170,67 +231,27 @@
   }
 }
 
-@keyframes water-surface {
-  from { transform: translateX(-5%) scaleY(0.82); }
-  to { transform: translateX(7%) scaleY(1.08); }
+@keyframes wave-drift {
+  from { transform: translateX(-1.6%) scaleY(0.985); }
+  to { transform: translateX(1.6%) scaleY(1.015); }
 }
 
-@keyframes photo-drift {
-  from { transform: scale(1.015) translateX(-0.3%); }
-  to { transform: scale(1.055) translateX(0.3%); }
-}
-
-@keyframes buoy {
-  from { translate: 0 2px; }
-  to { translate: 0 -7px; }
+@keyframes portal-wave-flow {
+  from { transform: translateX(-10px) translateY(2px); }
+  to { transform: translateX(10px) translateY(-2px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .scroll-water-level::after {
+  .scroll-wave-layer {
     animation: none;
   }
 
-  .hero-image-frame {
+  .portal-wave-lines {
     transition: none;
-    transform: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .scroll-water-vessel {
-    display: none;
   }
 
-  .scroll-water-mobile-track {
-    position: fixed;
-    display: block;
-    z-index: 60;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 7px;
-    overflow: hidden;
-    background: rgba(230, 30, 77, 0.15);
-    pointer-events: none;
-  }
-
-  .scroll-water-mobile-level {
-    position: relative;
-    display: block;
-    height: 100%;
-    background: #E61E4D;
-    transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .scroll-water-mobile-level::after {
-    content: '';
-    position: absolute;
-    top: -3px;
-    right: -5px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: #E61E4D;
+  .portal-wave-line {
+    animation: none;
   }
 }
 

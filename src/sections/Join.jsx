@@ -11,7 +11,7 @@ const Join = () => {
   const { ref, isRevealed } = useScrollReveal();
 
   return (
-    <section id="join" className="bg-navy py-24 md:py-32 text-white" ref={ref}>
+    <section id="join" className="site-wave-dark-section py-24 md:py-32 text-white" ref={ref}>
       <div className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 transition-all duration-700 ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <SectionHeading
           title="Want to Be Part of Lean In?"

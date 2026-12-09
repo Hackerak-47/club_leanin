@@ -8,7 +8,7 @@ import type { Domain, DomainMember, User } from '../../types/portal';
 const ACCENT_OPTIONS = [
   { value: 'pink-brand', label: 'Pink Brand' },
   { value: 'yellow-accent', label: 'Yellow Highlight' },
-  { value: 'blue-accent', label: 'Sky Blue' },
+  { value: 'light-bg', label: 'Soft Pink' },
   { value: 'coral', label: 'Coral' },
   { value: 'navy', label: 'Dark Navy' },
 ];
@@ -164,7 +164,7 @@ export const AdminDomainsPage: React.FC = () => {
                         handleToggleActive(d);
                       }}
                       className={`text-[11px] font-bold px-2 py-0.5 rounded border border-dark ${
-                        d.active ? 'bg-blue-accent text-dark' : 'bg-gray-200 text-dark'
+                        d.active ? 'bg-pink-brand/15 text-pink-brand' : 'bg-gray-200 text-dark'
                       }`}
                     >
                       {d.active ? 'Active' : 'Archived'}

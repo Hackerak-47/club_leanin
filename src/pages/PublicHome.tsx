@@ -8,12 +8,14 @@ import Team from '../sections/Team';
 import Join from '../sections/Join';
 import FAQ from '../sections/FAQ';
 import Footer from '../sections/Footer';
+import ScrollWaveScene from '../components/ScrollWaveScene';
 
 export const PublicHome: React.FC = () => {
   return (
-    <div className="font-inter">
+    <div className="site-wave-shell font-inter">
+      <ScrollWaveScene />
       <Navbar />
-      <main>
+      <main className="site-wave-content">
         <Hero />
         <About />
         <WhatWeDo />

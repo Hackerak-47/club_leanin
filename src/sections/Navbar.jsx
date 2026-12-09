@@ -10,7 +10,6 @@ const SECTION_IDS = ['home', 'about', 'what-we-do', 'events', 'team', 'join', 'f
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const { user } = useAuth();
 
@@ -19,8 +18,6 @@ const Navbar = () => {
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 50);
-      const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(scrollableHeight > 0 ? Math.min(100, (window.scrollY / scrollableHeight) * 100) : 0);
     };
     handleScroll();
     window.addEventListener('scroll', handleScroll);
@@ -35,20 +32,6 @@ const Navbar = () => {
 
   return (
     <nav className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/95 backdrop-blur-sm border-b-3 border-dark shadow-brutal-sm' : 'bg-transparent'}`}>
-      <div
-        className="scroll-water-vessel"
-        role="progressbar"
-        aria-label="Water rises as you scroll through the page"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(scrollProgress)}
-        title={`${Math.round(scrollProgress)}% through the page`}
-      >
-        <span className="scroll-water-level" style={{ height: `${scrollProgress}%` }} />
-      </div>
-      <div className="scroll-water-mobile-track" aria-hidden="true">
-        <span className="scroll-water-mobile-level" style={{ width: `${scrollProgress}%` }} />
-      </div>
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 h-16 md:h-20 flex items-center justify-between">
         <a href="#home" className="flex items-center gap-1.5 z-50">
           <img

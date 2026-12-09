@@ -158,7 +158,7 @@ export const StudentQueriesPage: React.FC = () => {
                     <span
                       className={`inline-flex items-center gap-1 text-[11px] font-bold px-2 py-0.5 rounded border border-dark ${
                         q.status === 'RESOLVED'
-                          ? 'bg-blue-accent text-dark'
+                          ? 'bg-pink-brand/15 text-pink-brand'
                           : 'bg-yellow-accent text-dark'
                       }`}
                     >
@@ -191,7 +191,7 @@ export const StudentQueriesPage: React.FC = () => {
                     <span
                       className={`text-xs font-bold px-3 py-1 rounded-lg border-2 border-dark ${
                         selected.status === 'RESOLVED'
-                          ? 'bg-blue-accent text-dark'
+                          ? 'bg-pink-brand/15 text-pink-brand'
                           : 'bg-yellow-accent text-dark'
                       }`}
                     >

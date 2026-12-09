@@ -19,23 +19,6 @@ const Hero = () => {
   const [next, setNext]       = useState(null); // index of the incoming image
   const [transitioning, setTransitioning] = useState(false);
 
-  const handlePhotoMove = (event) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width;
-    const y = (event.clientY - bounds.top) / bounds.height;
-    event.currentTarget.style.setProperty('--pointer-x', `${x * 100}%`);
-    event.currentTarget.style.setProperty('--pointer-y', `${y * 100}%`);
-    event.currentTarget.style.setProperty('--tilt-x', `${(0.5 - y) * 3}deg`);
-    event.currentTarget.style.setProperty('--tilt-y', `${(x - 0.5) * 4}deg`);
-  };
-
-  const resetPhotoMove = (event) => {
-    event.currentTarget.style.setProperty('--pointer-x', '50%');
-    event.currentTarget.style.setProperty('--pointer-y', '50%');
-    event.currentTarget.style.setProperty('--tilt-x', '0deg');
-    event.currentTarget.style.setProperty('--tilt-y', '0deg');
-  };
-
   const goTo = (index) => {
     if (transitioning || index === current) return;
     setNext(index);
@@ -66,7 +49,7 @@ const Hero = () => {
       >
 
         {/* ── Left: Text ── */}
-        <div className="flex flex-col items-start">
+        <div className="hero-copy-veil flex flex-col items-start">
           <span className="text-sm font-inter font-bold tracking-[0.2em] text-pink-brand uppercase mb-6">
             EMPOWER • CONNECT • LEAD
           </span>
@@ -93,24 +76,22 @@ const Hero = () => {
         <div className="relative flex items-center justify-end w-full px-4 py-5 sm:px-5 sm:py-6 md:px-6 md:py-7">
 
           {/* Small palette accents sit in the frame's clear margins so they stay visible. */}
-          <div className="hero-buoy w-16 h-16 md:w-20 md:h-20 rounded-full bg-yellow-accent border-3 border-dark absolute top-0 left-[8%] z-0 shadow-brutal-sm pointer-events-none" />
-          <div className="hero-buoy hero-buoy-late w-12 h-12 md:w-14 md:h-14 bg-coral border-3 border-dark rounded-lg absolute bottom-0 left-0 rotate-12 z-20 shadow-brutal-sm pointer-events-none" />
-          <div className="hero-buoy hero-buoy-slower w-14 h-14 md:w-16 md:h-16 rounded-full bg-blue-accent border-3 border-dark absolute bottom-0 right-0 z-0 shadow-brutal-sm pointer-events-none" />
+          <div className="w-16 h-16 md:w-20 md:h-20 rounded-full bg-yellow-accent border-3 border-dark absolute top-0 left-[8%] z-0 shadow-brutal-sm pointer-events-none" />
+          <div className="w-12 h-12 md:w-14 md:h-14 bg-coral border-3 border-dark rounded-lg absolute bottom-0 left-0 rotate-12 z-20 shadow-brutal-sm pointer-events-none" />
+          <div className="w-14 h-14 md:w-16 md:h-16 rounded-full bg-blue-accent border-3 border-dark absolute bottom-0 right-0 z-0 shadow-brutal-sm pointer-events-none" />
           <div className="w-3 h-3 bg-dark rounded-full absolute top-8 right-8 z-0 pointer-events-none" />
           <div className="w-3 h-3 bg-dark rounded-full absolute bottom-16 right-2 z-20 pointer-events-none" />
 
           {/* Image frame — 16:9 wide, fills the right column */}
           <div
-            className="hero-image-frame relative z-10 w-full border-3 border-dark rounded-2xl shadow-brutal overflow-hidden bg-dark"
-            onMouseMove={handlePhotoMove}
-            onMouseLeave={resetPhotoMove}
+            className="relative z-10 w-full border-3 border-dark rounded-2xl shadow-brutal overflow-hidden bg-dark"
             style={{ aspectRatio: '16 / 9' }}
           >
             {/* Current photo (always visible) */}
             <img
               src={heroImages[current]}
               alt="Lean In MIT Manipal"
-              className="hero-photo-drift absolute inset-0 w-full h-full object-cover"
+              className="absolute inset-0 w-full h-full object-cover"
             />
 
             {/* Next photo fades in on top */}
@@ -118,7 +99,7 @@ const Hero = () => {
               <img
                 src={heroImages[next]}
                 alt="Lean In MIT Manipal"
-                className="hero-photo-drift absolute inset-0 w-full h-full object-cover"
+                className="absolute inset-0 w-full h-full object-cover"
                 style={{
                   animation: 'fadeIn 0.5s ease-in-out forwards',
                 }}

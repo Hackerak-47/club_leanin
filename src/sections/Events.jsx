@@ -44,7 +44,7 @@ const Events = () => {
   };
 
   return (
-    <section id="events" className="bg-light-bg py-24 md:py-32" ref={ref}>
+    <section id="events" className="site-wave-pink-section py-24 md:py-32" ref={ref}>
       <div className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 transition-all duration-700 ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <SectionHeading
           title="Our Events"

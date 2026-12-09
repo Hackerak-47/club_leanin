@@ -59,7 +59,7 @@ export const AdminBroadcastPage: React.FC = () => {
           </div>
         )}
         {status && (
-          <div className="p-4 rounded-xl bg-blue-accent/30 border-2 border-dark text-navy text-sm font-bold">
+          <div className="p-4 rounded-xl bg-light-bg border-2 border-pink-brand/30 text-navy text-sm font-bold">
             {status}
           </div>
         )}

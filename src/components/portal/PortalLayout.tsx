@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
+import PortalWaveBackdrop from './PortalWaveBackdrop';
 
 interface NavItem {
   to: string;
@@ -57,7 +58,8 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] flex font-inter">
+    <div className="portal-theme-shell min-h-screen flex font-inter">
+      <PortalWaveBackdrop />
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && (
         <div
@@ -68,14 +70,17 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-[#102c4c] text-white flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-navy text-white flex flex-col transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
-          <Link to="/" className="flex flex-col">
-            <span className="font-poppins font-bold text-lg text-white leading-tight">Lean In</span>
-            <span className="font-poppins font-medium text-[10px] text-white/55 tracking-wider uppercase">MIT Manipal · Learning Portal</span>
+          <Link to="/" className="flex items-center gap-3">
+            <img src="/images/logo.jpg" alt="" aria-hidden="true" className="h-10 w-10 rounded-lg border-2 border-white/80 object-cover" />
+            <span className="flex flex-col">
+              <span className="font-poppins font-bold text-lg text-white leading-tight">Lean In</span>
+              <span className="font-poppins font-medium text-[10px] text-white/65 tracking-wider uppercase">MIT Manipal · Learning Portal</span>
+            </span>
           </Link>
           <button
             className="lg:hidden p-1 text-white/80 hover:text-white"
@@ -104,8 +109,8 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
               className={({ isActive }) =>
                 `flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all border ${
                   isActive
-                    ? 'bg-white/10 text-white border-white/10'
-                    : 'text-white/65 border-transparent hover:bg-white/[.06] hover:text-white'
+                    ? 'bg-pink-brand text-white border-pink-brand shadow-brutal-sm'
+                    : 'text-white/70 border-transparent hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -139,7 +144,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className="portal-theme-content flex-1 flex flex-col min-w-0">
         <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#e8ebf0] px-5 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
@@ -150,7 +155,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
               <Menu size={20} />
             </button>
             <div className="flex items-center gap-2 text-navy font-poppins font-bold text-base sm:text-lg">
-              <BookOpen size={19} className="text-[#df4b72]" />
+              <BookOpen size={19} className="text-pink-brand" />
               <span className="text-sm sm:text-base">{isAdmin ? 'Admin workspace' : 'Member learning hub'}</span>
             </div>
           </div>

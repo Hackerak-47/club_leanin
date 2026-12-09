@@ -281,7 +281,7 @@ export const DomainBrowserPage: React.FC = () => {
                               {res.resourceType.replace('_', ' ')}
                             </span>
                             {res.weekNumber != null && (
-                              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-accent border border-dark text-dark">
+                              <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-light-bg border border-pink-brand/30 text-navy">
                                 Week {res.weekNumber}
                               </span>
                             )}

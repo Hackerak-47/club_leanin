@@ -5,7 +5,7 @@ import { InstagramIcon as Instagram, LinkedinIcon as Linkedin } from '../compone
 
 const Footer = () => {
   return (
-    <footer className="bg-dark text-white pt-16 pb-8">
+    <footer className="relative z-10 bg-dark text-white pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           {/* Column 1 (Brand) */}

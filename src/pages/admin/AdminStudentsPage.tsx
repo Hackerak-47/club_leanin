@@ -101,7 +101,7 @@ export const AdminStudentsPage: React.FC = () => {
           </div>
         )}
         {message && (
-          <div className="p-4 rounded-xl bg-blue-accent/30 border-2 border-dark text-navy text-sm font-bold">
+          <div className="p-4 rounded-xl bg-light-bg border-2 border-pink-brand/30 text-navy text-sm font-bold">
             {message}
           </div>
         )}
@@ -289,7 +289,7 @@ export const AdminStudentsPage: React.FC = () => {
                     <td className="py-3 pr-4">
                       <span
                         className={`text-xs font-bold px-2.5 py-0.5 rounded border border-dark ${
-                          u.role === 'ADMIN' ? 'bg-yellow-accent text-dark' : 'bg-blue-accent text-dark'
+                          u.role === 'ADMIN' ? 'bg-yellow-accent text-dark' : 'bg-pink-brand/10 text-navy'
                         }`}
                       >
                         {u.role}
