@@ -1,5 +1,4 @@
 import React from 'react';
-import SectionHeading from '../components/SectionHeading';
 import Card from '../components/Card';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { BookOpen, Users, Rocket } from 'lucide-react';
@@ -11,18 +10,27 @@ const About = () => {
     <section id="about" className="bg-light-bg py-24 md:py-32" ref={ref}>
       <div className={`max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 transition-all duration-700 ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         
-        <SectionHeading title="A Community Built to Help You Lean In" />
-        
-        <div className="max-w-3xl mx-auto text-center space-y-4">
-          <p className="text-lg text-body-gray leading-relaxed">
-            Lean In MIT Manipal is a student community focused on creating a supportive space where women can build confidence, develop skills, explore leadership, and connect with one another.
-          </p>
-          <p className="text-lg text-body-gray leading-relaxed">
-            Through conversations, workshops, events, collaborations, and shared experiences, we aim to make growth feel more accessible and less intimidating.
-          </p>
+        <div className="max-w-6xl mx-auto grid md:grid-cols-[0.9fr_1.1fr] gap-8 md:gap-14 items-center">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-dark bg-yellow-accent px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-dark shadow-brutal-sm">
+              Learn together
+            </span>
+            <h2 className="font-poppins text-3xl sm:text-4xl md:text-5xl font-black text-navy leading-tight mt-6">
+              A community built to help you <span className="text-pink-brand">lean in.</span>
+            </h2>
+          </div>
+          <div className="relative rounded-2xl border-3 border-dark bg-white p-7 md:p-9 shadow-brutal-sm overflow-hidden">
+            <span aria-hidden="true" className="absolute -top-8 -right-8 w-24 h-24 rounded-full bg-pink-brand/10" />
+            <p className="relative text-lg text-body-gray leading-relaxed">
+              Lean In MIT Manipal is a student community focused on creating a supportive space where women can build confidence, develop skills, explore leadership, and connect with one another.
+            </p>
+            <p className="relative text-lg text-body-gray leading-relaxed mt-4">
+              Through conversations, workshops, events, collaborations, and shared experiences, we make growth feel more accessible and less intimidating.
+            </p>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-16 max-w-6xl mx-auto">
           <Card className="p-8 text-center" hover={true}>
             <div className="w-16 h-16 rounded-full border-3 border-dark flex items-center justify-center mx-auto mb-5 bg-yellow-accent shadow-brutal-sm">
               <BookOpen size={32} className="text-dark" />

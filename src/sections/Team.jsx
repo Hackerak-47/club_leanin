@@ -4,6 +4,7 @@ import Card from '../components/Card';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import { teamMembers } from '../data/content';
 import { LinkedinIcon as Linkedin } from '../components/SocialIcons';
+import { UserRound } from 'lucide-react';
 
 const bgColors = [
   'bg-pink-brand text-white',
@@ -16,7 +17,7 @@ const bgColors = [
 const TeamMember = ({ member, index }) => {
   const [imgError, setImgError] = useState(false);
   const isPlaceholder = member.name.startsWith('[');
-  const initials = isPlaceholder ? '?' : member.name.charAt(0);
+  const initials = member.name.charAt(0);
   const colorClass = bgColors[index % bgColors.length];
 
   return (
@@ -28,19 +29,17 @@ const TeamMember = ({ member, index }) => {
         {!imgError && member.image ? (
           <img
             src={member.image}
-            alt={member.name}
+            alt={isPlaceholder ? `${member.role} portrait` : member.name}
             className="w-full h-full object-cover"
             onError={() => setImgError(true)}
           />
         ) : (
-          <div className={`w-full h-full flex items-center justify-center font-bold text-2xl ${colorClass}`}>
-            {initials}
+          <div className={`w-full h-full flex items-center justify-center font-bold text-2xl ${colorClass}`} aria-hidden="true">
+            {isPlaceholder ? <UserRound size={34} strokeWidth={1.7} /> : initials}
           </div>
         )}
       </div>
-      <h3 className="font-poppins text-lg font-bold text-navy">
-        {isPlaceholder ? <span className="text-body-gray italic text-base">Photo coming soon</span> : member.name}
-      </h3>
+      {!isPlaceholder && <h3 className="font-poppins text-lg font-bold text-navy">{member.name}</h3>}
       <p className="text-sm text-pink-brand font-medium mt-1">{member.role}</p>
       {member.linkedin && (
         <a
