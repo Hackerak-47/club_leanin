@@ -6,7 +6,7 @@
 // ============================================================
 
 // ---------- Contact & Social ----------
-export const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
+export const CONTACT_EMAIL = "leanin.manipal@manipal.edu";
 
 export const socialLinks = {
   instagram: "", // e.g. "https://instagram.com/leaninmitmanipal"
