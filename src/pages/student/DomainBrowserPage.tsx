@@ -196,7 +196,7 @@ export const DomainBrowserPage: React.FC = () => {
                 onClick={() => setSelectedFolderId(null)}
                 className={`w-full flex items-center gap-2 px-3 py-2 rounded-xl text-left text-sm font-semibold ${
                   selectedFolderId === null
-                    ? 'bg-navy text-white border-2 border-dark'
+                    ? 'bg-pink-brand text-white border-2 border-dark'
                     : 'text-navy hover:bg-light-bg'
                 }`}
               >

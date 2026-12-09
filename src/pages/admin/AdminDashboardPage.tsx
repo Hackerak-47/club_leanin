@@ -23,15 +23,15 @@ export const AdminDashboardPage: React.FC = () => {
   return (
     <PortalLayout>
       <div className="space-y-8">
-        <div className="portal-admin-banner relative overflow-hidden rounded-3xl border-3 border-dark bg-navy p-6 text-white shadow-brutal-sm sm:p-8">
+        <div className="portal-admin-banner relative overflow-hidden rounded-3xl border-3 border-dark bg-gradient-to-br from-light-bg via-white to-pink-brand/10 p-6 text-navy shadow-brutal-sm sm:p-8">
           <div className="portal-hero-wave-art" aria-hidden="true"><PortalWaveLines /></div>
           <span className="relative z-10 inline-block bg-yellow-accent text-dark text-xs font-bold px-3 py-1 rounded-lg border-2 border-dark mb-2">
             PORTAL ANALYTICS
           </span>
-          <h1 className="relative z-10 font-poppins text-2xl sm:text-3xl font-black text-white">
+          <h1 className="relative z-10 font-poppins text-2xl sm:text-3xl font-black text-navy">
             Admin Overview
           </h1>
-          <p className="relative z-10 text-sm text-white/75 mt-1">
+          <p className="relative z-10 text-sm text-body-gray mt-1">
             Monitor active members, domain engagement, resource downloads, and query resolution.
           </p>
         </div>

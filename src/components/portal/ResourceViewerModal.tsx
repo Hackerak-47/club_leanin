@@ -41,7 +41,7 @@ export const ResourceViewerModal: React.FC<ResourceViewerModalProps> = ({
   return (
     <div className="fixed inset-0 z-50 bg-dark/70 flex items-center justify-center p-4">
       <div className="bg-white border-3 border-dark rounded-2xl shadow-brutal-lg w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden">
-        <div className="px-6 py-4 bg-navy text-white border-b-3 border-dark flex items-center justify-between gap-4">
+        <div className="px-6 py-4 bg-pink-brand text-white border-b-3 border-dark flex items-center justify-between gap-4">
           <div className="min-w-0">
             <h3 className="font-poppins font-bold text-lg truncate">{resource.title}</h3>
             {resource.originalFilename && (

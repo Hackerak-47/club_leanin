@@ -133,7 +133,7 @@ export const SearchPage: React.FC = () => {
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 mb-1">
-                    <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-navy text-white">
+                    <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-pink-brand text-white">
                       {domainMap[r.domainId] ?? 'Domain'}
                     </span>
                     <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-yellow-accent border border-dark text-dark">

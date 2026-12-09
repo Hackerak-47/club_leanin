@@ -38,13 +38,13 @@ export const StudentDashboardPage: React.FC = () => {
   return (
     <PortalLayout>
       <div className="mx-auto max-w-6xl space-y-9">
-        <section className="relative overflow-hidden rounded-3xl border-3 border-dark bg-navy px-6 py-8 text-white shadow-brutal-sm sm:px-9 sm:py-10">
+        <section className="relative overflow-hidden rounded-3xl border-3 border-dark bg-gradient-to-br from-light-bg via-white to-pink-brand/10 px-6 py-8 text-navy shadow-brutal-sm sm:px-9 sm:py-10">
           <div className="portal-hero-wave-art" aria-hidden="true"><PortalWaveLines /></div>
           <div className="relative z-10 grid gap-8 lg:grid-cols-[1fr_380px] lg:items-center">
             <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[.07] px-3 py-1.5 text-[11px] font-semibold tracking-wide text-white/80"><Sparkles size={14} className="text-amber-300" /> YOUR LEARNING SPACE</div>
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border-2 border-dark bg-white/80 px-3 py-1.5 text-[11px] font-bold tracking-wide text-pink-brand"><Sparkles size={14} className="text-pink-brand" /> YOUR LEARNING SPACE</div>
               <h1 className="font-poppins text-3xl font-semibold tracking-tight sm:text-4xl">Good to see you, {user?.fullName?.split(' ')[0]}.</h1>
-              <p className="mt-3 max-w-xl text-sm leading-6 text-white/65">Your learning tracks and resources are ready. Pick a domain to keep moving forward.</p>
+              <p className="mt-3 max-w-xl text-sm leading-6 text-body-gray">Your learning tracks and resources are ready. Pick a domain to keep moving forward.</p>
             </div>
             <form onSubmit={handleQuickSearch} className="flex rounded-xl bg-white p-1.5 shadow-lg shadow-black/10">
               <div className="relative z-10 flex-1"><Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#98a3b2]" /><input aria-label="Search study materials" type="search" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Search study materials" className="w-full rounded-lg py-3 pl-10 pr-2 text-sm text-navy outline-none placeholder:text-[#9ca6b3]" /></div>

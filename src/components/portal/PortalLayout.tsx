@@ -70,20 +70,20 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
 
       {/* Sidebar */}
       <aside
-        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-navy text-white flex flex-col transition-transform duration-200 ${
+        className={`fixed lg:sticky top-0 left-0 z-50 h-screen w-72 bg-light-bg text-navy border-r border-pink-brand/20 flex flex-col transition-transform duration-200 ${
           sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
         <div className="p-6 border-b border-white/10 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3">
-            <img src="/images/logo.jpg" alt="" aria-hidden="true" className="h-10 w-10 rounded-lg border-2 border-white/80 object-cover" />
+            <img src="/images/logo.jpg" alt="" aria-hidden="true" className="h-10 w-10 rounded-lg border-2 border-pink-brand/30 object-cover" />
             <span className="flex flex-col">
-              <span className="font-poppins font-bold text-lg text-white leading-tight">Lean In</span>
-              <span className="font-poppins font-medium text-[10px] text-white/65 tracking-wider uppercase">MIT Manipal · Learning Portal</span>
+              <span className="font-poppins font-bold text-lg text-navy leading-tight">Lean In</span>
+              <span className="font-poppins font-medium text-[10px] text-navy/65 tracking-wider uppercase">MIT Manipal · Learning Portal</span>
             </span>
           </Link>
           <button
-            className="lg:hidden p-1 text-white/80 hover:text-white"
+            className="lg:hidden p-1 text-navy/70 hover:text-pink-brand"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close sidebar"
           >
@@ -91,12 +91,12 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
           </button>
         </div>
 
-        <div className="px-6 py-4 border-b border-white/10">
-          <span className="inline-block text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full bg-white/10 text-white/75">
+        <div className="px-6 py-4 border-b border-pink-brand/15">
+          <span className="inline-block text-[10px] font-semibold tracking-wide px-2.5 py-1 rounded-full bg-white text-pink-brand border border-pink-brand/15">
             {isAdmin ? 'ADMIN WORKSPACE' : 'STUDENT PORTAL'}
           </span>
-          <p className="font-poppins font-bold text-sm text-white mt-3 truncate">{user?.fullName}</p>
-          <p className="text-xs text-white/60 truncate">{user?.email}</p>
+          <p className="font-poppins font-bold text-sm text-navy mt-3 truncate">{user?.fullName}</p>
+          <p className="text-xs text-body-gray truncate">{user?.email}</p>
         </div>
 
         <nav className="flex-1 p-4 space-y-2 overflow-y-auto">
@@ -110,7 +110,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
                 `flex items-center gap-3 px-3.5 py-3 rounded-xl font-medium text-sm transition-all border ${
                   isActive
                     ? 'bg-pink-brand text-white border-pink-brand shadow-brutal-sm'
-                    : 'text-white/70 border-transparent hover:bg-white/10 hover:text-white'
+                    : 'text-navy/75 border-transparent hover:bg-white hover:text-pink-brand'
                 }`
               }
             >
@@ -120,23 +120,23 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
           ))}
         </nav>
 
-        <div className="p-4 border-t border-white/10 space-y-2">
+        <div className="p-4 border-t border-pink-brand/15 space-y-2">
           <Link
             to="/change-password"
             onClick={() => setSidebarOpen(false)}
-            className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+            className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-navy/80 hover:bg-white hover:text-pink-brand transition-colors"
           >
             <KeyRound size={17} /> Change Password
           </Link>
           <Link
             to="/"
-            className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-white/80 hover:bg-white/10 hover:text-white transition-colors"
+            className="flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-semibold text-navy/80 hover:bg-white hover:text-pink-brand transition-colors"
           >
             <Home size={17} /> Public Website
           </Link>
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-white/10 text-coral hover:bg-pink-brand hover:text-white transition-colors"
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold bg-white text-pink-brand border border-pink-brand/15 hover:bg-pink-brand hover:text-white transition-colors"
           >
             <LogOut size={17} /> Sign Out
           </button>
@@ -176,7 +176,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
 
             {notifOpen && (
               <div className="absolute right-0 top-14 w-80 sm:w-96 bg-white border-3 border-dark rounded-2xl shadow-brutal z-50 overflow-hidden">
-                <div className="px-4 py-3 bg-navy text-white flex items-center justify-between border-b-3 border-dark">
+                <div className="px-4 py-3 bg-pink-brand text-white flex items-center justify-between border-b-3 border-dark">
                   <span className="font-poppins font-bold text-sm">Notifications</span>
                   {unreadCount > 0 && (
                     <button

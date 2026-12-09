@@ -151,7 +151,7 @@ export const AdminDomainsPage: React.FC = () => {
                   onKeyDown={(e) => e.key === 'Enter' && setSelectedDomainId(d.id)}
                   className={`p-4 rounded-2xl border-3 border-dark cursor-pointer transition-all ${
                     selectedDomainId === d.id
-                      ? 'bg-navy text-white shadow-brutal'
+                      ? 'bg-pink-brand text-white shadow-brutal'
                       : 'bg-white text-navy hover:bg-light-bg shadow-brutal-sm'
                   }`}
                 >

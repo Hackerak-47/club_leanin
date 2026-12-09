@@ -99,7 +99,7 @@ export const AdminQueriesPage: React.FC = () => {
                   onClick={() => setSelectedId(q.id)}
                   className={`w-full text-left p-4 rounded-2xl border-3 border-dark transition-all ${
                     selectedId === q.id
-                      ? 'bg-navy text-white shadow-brutal'
+                      ? 'bg-pink-brand text-white shadow-brutal'
                       : 'bg-white text-navy hover:bg-light-bg shadow-brutal-sm'
                   }`}
                 >

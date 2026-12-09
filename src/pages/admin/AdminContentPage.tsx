@@ -299,7 +299,7 @@ export const AdminContentPage: React.FC = () => {
                   type="button"
                   onClick={() => setUploadMode('FILE')}
                   className={`px-3 py-1 text-xs font-bold ${
-                    uploadMode === 'FILE' ? 'bg-navy text-white' : 'bg-white text-navy'
+                    uploadMode === 'FILE' ? 'bg-pink-brand text-white' : 'bg-white text-navy'
                   }`}
                 >
                   File (PDF/PPT)
@@ -308,7 +308,7 @@ export const AdminContentPage: React.FC = () => {
                   type="button"
                   onClick={() => setUploadMode('LINK')}
                   className={`px-3 py-1 text-xs font-bold ${
-                    uploadMode === 'LINK' ? 'bg-navy text-white' : 'bg-white text-navy'
+                    uploadMode === 'LINK' ? 'bg-pink-brand text-white' : 'bg-white text-navy'
                   }`}
                 >
                   Video / Link
