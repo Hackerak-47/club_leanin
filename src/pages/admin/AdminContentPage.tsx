@@ -33,7 +33,7 @@ export const AdminContentPage: React.FC = () => {
   const [description, setDescription] = useState('');
   const [weekNumber, setWeekNumber] = useState('');
   const [file, setFile] = useState<File | null>(null);
-  const [linkType, setLinkType] = useState<'VIDEO_LINK' | 'EXTERNAL_LINK'>('VIDEO_LINK');
+  const [linkPlatform, setLinkPlatform] = useState<'YOUTUBE' | 'GITHUB' | 'OTHER'>('YOUTUBE');
   const [externalUrl, setExternalUrl] = useState('');
 
   // Edit modal state
@@ -129,7 +129,7 @@ export const AdminContentPage: React.FC = () => {
           folderId: selectedFolderId,
           title,
           description: description || undefined,
-          resourceType: linkType,
+          resourceType: linkPlatform === 'YOUTUBE' ? 'VIDEO_LINK' : 'EXTERNAL_LINK',
           externalUrl,
           weekNumber: weekNumber ? Number(weekNumber) : null,
           published: true,
@@ -374,19 +374,23 @@ export const AdminContentPage: React.FC = () => {
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-[150px_1fr] gap-3">
                   <select
-                    value={linkType}
-                    onChange={(e) => setLinkType(e.target.value as 'VIDEO_LINK' | 'EXTERNAL_LINK')}
+                    value={linkPlatform}
+                    onChange={(e) => {
+                      const platform = e.target.value as 'YOUTUBE' | 'GITHUB' | 'OTHER';
+                      setLinkPlatform(platform);
+                    }}
                     className="px-3 py-2 border-2 border-dark rounded-xl text-sm font-semibold text-navy bg-white"
                   >
-                    <option value="VIDEO_LINK">Video Lecture</option>
-                    <option value="EXTERNAL_LINK">External Link</option>
+                    <option value="YOUTUBE">YouTube video</option>
+                    <option value="GITHUB">GitHub repository</option>
+                    <option value="OTHER">Other website</option>
                   </select>
                   <input
                     type="url"
                     required
                     value={externalUrl}
                     onChange={(e) => setExternalUrl(e.target.value)}
-                    placeholder="https://youtube.com/watch?v=..."
+                    placeholder={linkPlatform === 'YOUTUBE' ? 'https://youtube.com/watch?v=...' : linkPlatform === 'GITHUB' ? 'https://github.com/...' : 'https://...'}
                     className="px-3.5 py-2 border-2 border-dark rounded-xl text-sm text-dark"
                   />
                 </div>
@@ -404,6 +408,9 @@ export const AdminContentPage: React.FC = () => {
           <h2 className="font-poppins font-bold text-lg text-navy mb-4">
             Resources in Selected Domain ({resources.length})
           </h2>
+          <p className="-mt-2 mb-4 text-xs leading-5 text-body-gray">
+            Resource badges show the format students will open (PDF, PPT, video, or external link). Draft items are not visible to students.
+          </p>
           {resources.length === 0 ? (
             <p className="text-sm text-body-gray">No resources uploaded to this domain yet.</p>
           ) : (

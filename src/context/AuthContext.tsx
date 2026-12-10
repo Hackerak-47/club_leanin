@@ -6,6 +6,7 @@ interface AuthContextValue {
   user: User | null;
   loading: boolean;
   login: (email: string, password: string) => Promise<User>;
+  register: (body: { fullName: string; email: string; password: string; domainIds: string[] }) => Promise<User>;
   logout: () => Promise<void>;
   refreshMe: () => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<User>;
@@ -38,6 +39,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return res.user;
   }, []);
 
+  const register = useCallback(async (body: { fullName: string; email: string; password: string; domainIds: string[] }) => {
+    const res = await authApi.register(body);
+    setUser(res.user);
+    return res.user;
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await authApi.logout();
@@ -53,7 +60,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout, refreshMe, changePassword }}>
+    <AuthContext.Provider value={{ user, loading, login, register, logout, refreshMe, changePassword }}>
       {children}
     </AuthContext.Provider>
   );

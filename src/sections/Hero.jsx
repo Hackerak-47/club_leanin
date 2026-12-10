@@ -5,10 +5,12 @@ import { useScrollReveal } from '../hooks/useScrollReveal';
 // ➕ Drop new photos into /public/images/ and add the path here
 const heroImages = [
   '/images/Leanin.jpeg',
-  '/images/Leanin1.jpeg',
   '/images/Leanin2.jpeg',
   '/images/Leainin3.jpeg',
   '/images/Leain4.jpeg',
+  '/images/slideshow/DSC09736.jpg',
+  '/images/slideshow/DSC09744.jpg',
+  '/images/slideshow/DSC09754.jpg',
 ];
 
 const SLIDE_INTERVAL_MS = 3500;
@@ -39,10 +41,10 @@ const Hero = () => {
   }, [current, transitioning]);
 
   return (
-    <section id="home" className="pt-24 pb-12 md:pt-32 md:pb-24" ref={ref}>
+    <section id="home" className="pt-16 pb-10 sm:pt-20 md:pt-32 md:pb-24" ref={ref}>
       {/* Use CSS grid so columns NEVER overlap */}
       <div
-        className={`max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 min-h-[88vh]
+        className={`max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 min-h-0 md:min-h-[88vh]
           grid grid-cols-1 md:grid-cols-[44%_56%] items-center gap-6 lg:gap-10
           transition-all duration-700
           ${isRevealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}

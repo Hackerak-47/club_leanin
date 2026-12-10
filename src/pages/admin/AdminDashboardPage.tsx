@@ -123,7 +123,7 @@ export const AdminDashboardPage: React.FC = () => {
                           <div className="flex items-center justify-between text-sm">
                             <span className="font-poppins font-bold text-navy">{row.domainName}</span>
                             <span className="text-xs font-semibold text-body-gray">
-                              {row.studentCount} students • {row.resourceCount} items • {row.viewsAndDownloads30d} hits
+                              {row.studentCount} students • {row.resourceCount} items • {row.viewsAndDownloads30d} accesses
                             </span>
                           </div>
                           <div className="h-4 w-full bg-light-bg border-2 border-dark rounded-lg overflow-hidden">
@@ -161,12 +161,15 @@ export const AdminDashboardPage: React.FC = () => {
                           </div>
                         </div>
                         <span className="px-3 py-1 rounded-lg bg-yellow-accent border-2 border-dark text-xs font-bold text-dark flex-shrink-0">
-                          {item.accessCount} hits
+                          {item.accessCount} accesses
                         </span>
                       </div>
                     ))}
                   </div>
                 )}
+                <p className="mt-4 border-t border-gray-200 pt-3 text-xs leading-5 text-body-gray">
+                  An access counts one student opening a material or downloading a file. Totals cover the last 30 days.
+                </p>
               </div>
             </div>
           </>

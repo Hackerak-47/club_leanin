@@ -58,7 +58,7 @@ export const AdminQueriesPage: React.FC = () => {
               Student Queries Inbox
             </h1>
             <p className="text-sm text-body-gray mt-1">
-              Reply to member questions and mark threads resolved.
+              Reply to member questions and mark threads resolved. For domain access requests, update the member under Domains & Student Access before resolving the request.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">

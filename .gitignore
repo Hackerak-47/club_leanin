@@ -17,6 +17,7 @@ dist-ssr
 .env.*
 !.env.example
 .local-storage
+.assets-originals/
 backend/.local-storage
 
 # Maven / Java

@@ -93,21 +93,15 @@ export const teamMembers = [
     linkedin: "",
   },
   {
-    name: "[Vice President Name]",
-    role: "Vice President",
-    image: "",
-    linkedin: "",
-  },
-  {
     name: "[General Secretary Name]",
     role: "General Secretary",
-    image: "",
+    image: "/images/board members/tarunshree.jpeg",
     linkedin: "",
   },
   {
     name: "[Web Dev Head Name]",
     role: "Web Dev Head",
-    image: "",
+    image: "/images/board members/webdev.jpeg",
     linkedin: "",
   },
   {
@@ -119,7 +113,7 @@ export const teamMembers = [
   {
     name: "[PR & Outreach Name]",
     role: "PR & Social Media Outreach",
-    image: "",
+    image: "/images/board members/pr head.jpeg",
     linkedin: "",
   },
 ];

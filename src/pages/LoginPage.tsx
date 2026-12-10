@@ -1,16 +1,26 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Code2, Cpu, LockKeyhole } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { publicDomainApi } from '../services/portalApi';
+import type { Domain } from '../types/portal';
 import { ApiClientError } from '../services/apiClient';
 
 export const LoginPage: React.FC = () => {
-  const { user, login } = useAuth();
+  const { user, login, register } = useAuth();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [fullName, setFullName] = useState('');
+  const [domains, setDomains] = useState<Pick<Domain, 'id' | 'name' | 'description'>[]>([]);
+  const [domainIds, setDomainIds] = useState<string[]>([]);
+  const [isRegistering, setIsRegistering] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    publicDomainApi.listActive().then(setDomains).catch(() => setError('Unable to load learning domains. Please try again shortly.'));
+  }, []);
 
   if (user) {
     if (user.mustChangePassword) return <Navigate to="/change-password" replace />;
@@ -22,7 +32,9 @@ export const LoginPage: React.FC = () => {
     setError(null);
     setSubmitting(true);
     try {
-      const loggedIn = await login(email, password);
+      const loggedIn = isRegistering
+        ? await register({ fullName, email, password, domainIds })
+        : await login(email, password);
       navigate(loggedIn.mustChangePassword ? '/change-password' : loggedIn.role === 'ADMIN' ? '/admin' : '/portal', { replace: true });
     } catch (err) {
       setError(err instanceof ApiClientError ? err.message : 'Unable to sign in. Please try again.');
@@ -63,17 +75,20 @@ export const LoginPage: React.FC = () => {
           <div className="mb-8 lg:hidden"><div className="mb-3 grid h-12 w-12 place-items-center rounded-2xl border-2 border-dark bg-pink-brand text-white shadow-brutal-sm"><BookOpen size={23} /></div><p className="text-sm font-bold text-pink-brand">MEMBER LEARNING PORTAL</p></div>
           <div className="mb-8">
             <div className="mb-3 hidden text-xs font-bold uppercase tracking-[.16em] text-pink-brand lg:block">Member learning portal</div>
-            <h2 className="font-poppins text-3xl font-bold tracking-tight text-navy sm:text-[2.1rem]">Welcome back</h2>
-            <p className="mt-2.5 text-sm leading-6 text-body-gray">Sign in to pick up where you left off.</p>
+            <h2 className="font-poppins text-3xl font-bold tracking-tight text-navy sm:text-[2.1rem]">{isRegistering ? 'Create your account' : 'Welcome back'}</h2>
+            <p className="mt-2.5 text-sm leading-6 text-body-gray">{isRegistering ? 'Choose the learning domains you want to join.' : 'Sign in to pick up where you left off.'}</p>
           </div>
           {error && <div role="alert" className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</div>}
           <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border-2 border-dark bg-white p-6 shadow-brutal-sm sm:p-7">
+            {isRegistering && <div><label htmlFor="register-name" className="mb-2 block text-sm font-bold text-navy">Full name</label><input id="register-name" type="text" required minLength={2} maxLength={150} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} placeholder="Your name" className="w-full rounded-xl border-2 border-dark bg-white px-4 py-3.5 text-sm text-dark outline-none transition placeholder:text-gray-400 focus:border-pink-brand focus:ring-4 focus:ring-pink-brand/10" /></div>}
             <div><label htmlFor="login-email" className="mb-2 block text-sm font-bold text-navy">Email address</label><input id="login-email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" className="w-full rounded-xl border-2 border-dark bg-white px-4 py-3.5 text-sm text-dark outline-none transition placeholder:text-gray-400 focus:border-pink-brand focus:ring-4 focus:ring-pink-brand/10" /></div>
-            <div><div className="mb-2 flex items-center justify-between"><label htmlFor="login-password" className="text-sm font-bold text-navy">Password</label></div><input id="login-password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" className="w-full rounded-xl border-2 border-dark bg-white px-4 py-3.5 text-sm text-dark outline-none transition placeholder:text-gray-400 focus:border-pink-brand focus:ring-4 focus:ring-pink-brand/10" /></div>
-            <button type="submit" disabled={submitting} className="btn-brutal-primary w-full disabled:cursor-wait disabled:opacity-60">{submitting ? 'Signing in…' : 'Sign in'}{!submitting && <ArrowRight size={17} />}</button>
+            <div><div className="mb-2 flex items-center justify-between"><label htmlFor="login-password" className="text-sm font-bold text-navy">Password</label></div><input id="login-password" type="password" required minLength={isRegistering ? 8 : undefined} autoComplete={isRegistering ? 'new-password' : 'current-password'} value={password} onChange={(e) => setPassword(e.target.value)} placeholder={isRegistering ? 'At least 8 characters' : 'Enter your password'} className="w-full rounded-xl border-2 border-dark bg-white px-4 py-3.5 text-sm text-dark outline-none transition placeholder:text-gray-400 focus:border-pink-brand focus:ring-4 focus:ring-pink-brand/10" /></div>
+            {isRegistering && <fieldset className="space-y-2"><legend className="mb-2 text-sm font-bold text-navy">Choose your learning domains</legend>{domains.map((domain) => <label key={domain.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border-2 p-3 transition ${domainIds.includes(domain.id) ? 'border-pink-brand bg-pink-brand/5' : 'border-gray-200 hover:border-pink-brand/50'}`}><input type="checkbox" checked={domainIds.includes(domain.id)} onChange={(e) => setDomainIds((current) => e.target.checked ? [...current, domain.id] : current.filter((id) => id !== domain.id))} className="mt-1 accent-pink-600" /><span><span className="block text-sm font-bold text-navy">{domain.name}</span>{domain.description && <span className="mt-0.5 block text-xs text-body-gray">{domain.description}</span>}</span></label>)}{domains.length === 0 && <p className="text-xs text-body-gray">No learning domains are open for registration yet.</p>}</fieldset>}
+            <button type="submit" disabled={submitting || (isRegistering && (domainIds.length === 0 || domains.length === 0))} className="btn-brutal-primary w-full disabled:cursor-wait disabled:opacity-60">{submitting ? (isRegistering ? 'Creating account…' : 'Signing in…') : (isRegistering ? 'Create account' : 'Sign in')}{!submitting && <ArrowRight size={17} />}</button>
           </form>
-          <div className="mt-6 flex gap-3 rounded-xl bg-light-bg p-4"><LockKeyhole size={17} className="mt-0.5 shrink-0 text-pink-brand" /><div><p className="text-xs font-bold text-navy">Member access</p><p className="mt-1 text-xs leading-5 text-body-gray">Your Lean In admin creates your account and assigns your learning domains. Ask them if you need login details or a password reset.</p></div></div>
-          <div className="mt-5 flex items-start gap-2 text-xs leading-5 text-body-gray"><CheckCircle2 size={15} className="mt-0.5 shrink-0 text-pink-brand" /><span>First time here? Sign in with your temporary password; you’ll be asked to set a new one.</span></div>
+          <button type="button" onClick={() => { setIsRegistering((value) => !value); setError(null); }} className="mt-5 w-full text-sm font-semibold text-pink-brand hover:text-navy">{isRegistering ? 'Already have an account? Sign in' : 'New here? Create a member account'}</button>
+          <div className="mt-5 flex gap-3 rounded-xl bg-light-bg p-4"><LockKeyhole size={17} className="mt-0.5 shrink-0 text-pink-brand" /><div><p className="text-xs font-bold text-navy">{isRegistering ? 'Your learning space' : 'Member access'}</p><p className="mt-1 text-xs leading-5 text-body-gray">{isRegistering ? 'You can choose one or both active domains. An admin can update your access later.' : 'Sign in with your account. First-time members using an admin-issued password will be asked to set a new one.'}</p></div></div>
+          {!isRegistering && <div className="mt-5 flex items-start gap-2 text-xs leading-5 text-body-gray"><CheckCircle2 size={15} className="mt-0.5 shrink-0 text-pink-brand" /><span>Need an account? Create one here and choose Web Development, AI / ML, or both.</span></div>}
         </div>
         <div className="mx-auto w-full max-w-[410px] border-t border-gray-200 pt-5 text-xs text-body-gray">© {new Date().getFullYear()} Lean In MIT Manipal</div>
       </section>

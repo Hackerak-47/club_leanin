@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Clock, MessageSquarePlus, Send } from 'lucide-react';
 import { PortalLayout } from '../../components/portal/PortalLayout';
-import { domainApi, queryApi } from '../../services/portalApi';
+import { domainApi, publicDomainApi, queryApi } from '../../services/portalApi';
 import { ApiClientError } from '../../services/apiClient';
 import type { Domain, QueryStatus, StudentQuery } from '../../types/portal';
 
 export const StudentQueriesPage: React.FC = () => {
   const [domains, setDomains] = useState<Domain[]>([]);
+  const [allDomains, setAllDomains] = useState<Pick<Domain, 'id' | 'name'>[]>([]);
   const [queries, setQueries] = useState<StudentQuery[]>([]);
   const [statusFilter, setStatusFilter] = useState<string>('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -16,6 +17,10 @@ export const StudentQueriesPage: React.FC = () => {
   const [replyText, setReplyText] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [requestingAccess, setRequestingAccess] = useState(false);
+  const [requestedAction, setRequestedAction] = useState<'ADD' | 'REMOVE'>('ADD');
+  const [requestedDomainIds, setRequestedDomainIds] = useState<string[]>([]);
+  const [requestReason, setRequestReason] = useState('');
 
   const loadQueries = async (status?: QueryStatus) => {
     const list = await queryApi.listMy(status);
@@ -30,7 +35,12 @@ export const StudentQueriesPage: React.FC = () => {
       setDomains(d);
       if (d.length > 0) setDomainId(d[0].id);
     });
+    publicDomainApi.listActive().then((list) => setAllDomains(list.map(({ id, name }) => ({ id, name }))));
   }, []);
+
+  const requestableDomains = requestedAction === 'ADD'
+    ? allDomains.filter((candidate) => !domains.some((assigned) => assigned.id === candidate.id))
+    : domains;
 
   useEffect(() => {
     loadQueries((statusFilter as QueryStatus) || undefined);
@@ -41,9 +51,21 @@ export const StudentQueriesPage: React.FC = () => {
     setError(null);
     setSubmitting(true);
     try {
-      const created = await queryApi.create({ domainId, subject, body });
+      if (requestingAccess && requestedDomainIds.length === 0) {
+        setError('Select at least one domain for your access request.');
+        setSubmitting(false);
+        return;
+      }
+      const selectedRequestDomains = allDomains.filter((candidate) => requestedDomainIds.includes(candidate.id));
+      const querySubject = requestingAccess ? 'Learning domain access request' : subject;
+      const queryBody = requestingAccess
+        ? `Requested change: ${requestedAction === 'ADD' ? 'Add access' : 'Remove access'}\nRequested domain(s): ${selectedRequestDomains.map((d) => d.name).join(', ')}\n\nReason: ${requestReason.trim()}`
+        : body;
+      const created = await queryApi.create({ domainId, subject: querySubject, body: queryBody });
       setSubject('');
       setBody('');
+      setRequestReason('');
+      setRequestedDomainIds([]);
       setQueries((prev) => [created, ...prev]);
       setSelectedId(created.id);
     } catch (err) {
@@ -101,6 +123,11 @@ export const StudentQueriesPage: React.FC = () => {
                 <MessageSquarePlus size={18} className="text-pink-brand" />
                 <span>Submit New Query</span>
               </div>
+              <div className="grid grid-cols-2 gap-2 rounded-xl bg-light-bg p-1">
+                <button type="button" onClick={() => { setRequestingAccess(false); setError(null); }} className={`rounded-lg px-2 py-2 text-xs font-bold ${!requestingAccess ? 'bg-white text-navy shadow-sm' : 'text-body-gray'}`}>Ask a question</button>
+                <button type="button" onClick={() => { setRequestingAccess(true); setError(null); }} className={`rounded-lg px-2 py-2 text-xs font-bold ${requestingAccess ? 'bg-white text-navy shadow-sm' : 'text-body-gray'}`}>Request domain change</button>
+              </div>
+              {requestingAccess && <p className="text-xs leading-5 text-body-gray">Send a request to add or remove a learning domain. Your admin will review it and update access.</p>}
               {error && (
                 <p className="text-xs font-bold text-pink-brand">{error}</p>
               )}
@@ -110,13 +137,24 @@ export const StudentQueriesPage: React.FC = () => {
                 onChange={(e) => setDomainId(e.target.value)}
                 className="w-full px-3 py-2 border-2 border-dark rounded-xl text-sm font-semibold text-navy bg-white"
               >
-                <option value="">Select Domain</option>
+                <option value="">{requestingAccess ? 'Select one of your current domains for this request' : 'Select Domain'}</option>
                 {domains.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.name}
                   </option>
                 ))}
               </select>
+              {requestingAccess ? <>
+                <select value={requestedAction} onChange={(e) => { setRequestedAction(e.target.value as 'ADD' | 'REMOVE'); setRequestedDomainIds([]); }} className="w-full px-3 py-2 border-2 border-dark rounded-xl text-sm font-semibold text-navy bg-white">
+                  <option value="ADD">I want to add domain access</option>
+                  <option value="REMOVE">I want to remove domain access</option>
+                </select>
+                <fieldset className="space-y-2">
+                  <legend className="mb-2 text-xs font-bold text-navy">Choose domain(s)</legend>
+                  {requestableDomains.length ? requestableDomains.map((d) => <label key={d.id} className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-navy"><input type="checkbox" checked={requestedDomainIds.includes(d.id)} onChange={(e) => setRequestedDomainIds((current) => e.target.checked ? [...current, d.id] : current.filter((id) => id !== d.id))} className="accent-pink-600" />{d.name}</label>) : <p className="text-xs text-body-gray">{requestedAction === 'ADD' ? 'You already have access to every active domain.' : 'You have no assigned domains to remove.'}</p>}
+                </fieldset>
+                <textarea required minLength={5} maxLength={3700} rows={3} value={requestReason} onChange={(e) => setRequestReason(e.target.value)} placeholder="Why would you like this change?" className="w-full px-3 py-2 border-2 border-dark rounded-xl text-sm text-dark resize-none" />
+              </> : <>
               <input
                 type="text"
                 required
@@ -133,12 +171,13 @@ export const StudentQueriesPage: React.FC = () => {
                 placeholder="Describe your question..."
                 className="w-full px-3 py-2 border-2 border-dark rounded-xl text-sm text-dark resize-none"
               />
+              </>}
               <button
                 type="submit"
-                disabled={submitting || !domainId}
+                disabled={submitting || !domainId || (requestingAccess && (requestedDomainIds.length === 0 || requestReason.trim().length < 5))}
                 className="btn-brutal-primary w-full py-2.5 text-sm disabled:opacity-60"
               >
-                {submitting ? 'Submitting...' : 'Submit Query'}
+                {submitting ? 'Submitting...' : requestingAccess ? 'Send Access Request' : 'Submit Query'}
               </button>
             </form>
 

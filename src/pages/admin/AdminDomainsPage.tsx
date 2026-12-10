@@ -10,7 +10,6 @@ const ACCENT_OPTIONS = [
   { value: 'yellow-accent', label: 'Yellow Highlight' },
   { value: 'light-bg', label: 'Soft Pink' },
   { value: 'coral', label: 'Coral' },
-  { value: 'navy', label: 'Dark Navy' },
 ];
 
 export const AdminDomainsPage: React.FC = () => {
@@ -132,10 +131,13 @@ export const AdminDomainsPage: React.FC = () => {
               >
                 {ACCENT_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
-                    Badge Accent: {opt.label}
+                    Domain card accent: {opt.label}
                   </option>
                 ))}
               </select>
+              <p className="-mt-1 text-xs leading-5 text-body-gray">
+                This color highlights the domain icon and label on members’ learning cards. It does not change who can access the domain.
+              </p>
               <button type="submit" className="btn-brutal-primary w-full py-2.5 text-sm">
                 Create Domain
               </button>

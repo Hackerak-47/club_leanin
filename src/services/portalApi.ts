@@ -20,6 +20,11 @@ import type {
 
 // ---------- Auth ----------
 export const authApi = {
+  register: (body: { fullName: string; email: string; password: string; domainIds: string[] }) =>
+    apiRequest<{ user: User }>('/api/v1/auth/register', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }, false),
   login: (email: string, password: string) =>
     apiRequest<{ user: User }>('/api/v1/auth/login', {
       method: 'POST',
@@ -32,6 +37,12 @@ export const authApi = {
       method: 'POST',
       body: JSON.stringify({ currentPassword, newPassword }),
     }),
+};
+
+export const publicDomainApi = {
+  listActive: () => apiRequest<Array<Pick<Domain, 'id' | 'name' | 'slug' | 'description' | 'accentColor'>>>(
+    '/api/v1/public/domains', {}, false
+  ),
 };
 
 // ---------- Domains & Folders ----------
