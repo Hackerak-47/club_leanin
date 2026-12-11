@@ -257,7 +257,7 @@ export const AdminContentPage: React.FC = () => {
               </button>
             </form>
 
-            <div className="space-y-2 max-h-60 overflow-y-auto pt-2 border-t border-gray-200">
+            <div className="space-y-2 max-h-60 overflow-y-auto pt-2 border-t border-gray-200 dark:border-white/10">
               {flatFolders.length === 0 ? (
                 <p className="text-xs text-body-gray">No folders yet. Create one to start uploading.</p>
               ) : (
@@ -429,7 +429,7 @@ export const AdminContentPage: React.FC = () => {
                         {folderNameMap[r.folderId] ?? 'Folder'}
                       </span>
                       {!r.published && (
-                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-200 text-dark">
+                        <span className="text-[11px] font-bold px-2 py-0.5 rounded bg-gray-200 dark:bg-[#fff]/10 text-dark">
                           Draft
                         </span>
                       )}

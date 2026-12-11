@@ -1,3 +1,4 @@
+import ThemeToggle from '../components/ThemeToggle';
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { KeyRound, ShieldCheck } from 'lucide-react';
@@ -38,6 +39,7 @@ export const ChangePasswordPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-light-bg flex items-center justify-center px-5 py-12 font-inter">
+      <ThemeToggle className="!absolute right-5 top-5" />
       <div className="w-full max-w-md bg-white border-3 border-dark rounded-2xl shadow-brutal p-8">
         <div className="inline-flex items-center gap-2 bg-yellow-accent text-dark text-xs font-bold px-3 py-1 rounded-lg border-2 border-dark mb-4">
           <ShieldCheck size={14} /> SECURITY UPDATE

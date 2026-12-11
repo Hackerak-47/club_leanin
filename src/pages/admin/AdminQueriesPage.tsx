@@ -132,7 +132,7 @@ export const AdminQueriesPage: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-5">
-                <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-gray-200 pb-4">
+                <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-gray-200 dark:border-white/10 pb-4">
                   <div>
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-light-bg border border-dark text-navy">
@@ -163,7 +163,7 @@ export const AdminQueriesPage: React.FC = () => {
                     <div
                       key={r.id}
                       className={`p-4 rounded-xl border-2 border-dark ${
-                        r.senderRole === 'ADMIN' ? 'bg-light-bg' : 'bg-gray-50'
+                        r.senderRole === 'ADMIN' ? 'bg-light-bg' : 'bg-gray-50 dark:bg-[#fff]/5'
                       }`}
                     >
                       <div className="flex items-center justify-between text-xs font-bold text-navy mb-1">
@@ -177,7 +177,7 @@ export const AdminQueriesPage: React.FC = () => {
                   ))}
                 </div>
 
-                <form onSubmit={handleReply} className="pt-3 border-t border-gray-200 flex gap-2">
+                <form onSubmit={handleReply} className="pt-3 border-t border-gray-200 dark:border-white/10 flex gap-2">
                   <input
                     type="text"
                     value={replyText}

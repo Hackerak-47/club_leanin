@@ -1,11 +1,19 @@
 /** @type {import('tailwindcss').Config} */
+const v = (name) => `rgb(var(${name}) / <alpha-value>)`;
+
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
+      // Theme-aware colours. Values for light and dark live in src/index.css.
+      backgroundColor: { white: v('--surface'), 'light-bg': v('--surface-tint') },
+      gradientColorStops: { white: v('--surface'), 'light-bg': v('--surface-tint') },
+      textColor: { navy: v('--text-heading'), dark: v('--text-strong'), 'body-gray': v('--text-body') },
+      borderColor: { dark: v('--line') },
       colors: {
         'pink-brand': '#E61E4D',
         'coral': '#FF6B9D',
@@ -21,12 +29,12 @@ export default {
         'inter': ['Inter', 'sans-serif'],
       },
       boxShadow: {
-        'brutal': '8px 8px 0px #111111',
-        'brutal-sm': '4px 4px 0px #111111',
-        'brutal-lg': '12px 12px 0px #111111',
+        'brutal': '8px 8px 0px rgb(var(--shadow))',
+        'brutal-sm': '4px 4px 0px rgb(var(--shadow))',
+        'brutal-lg': '12px 12px 0px rgb(var(--shadow))',
         'brutal-pink': '8px 8px 0px #E61E4D',
-        'brutal-hover': '10px 10px 0px #111111',
-        'brutal-active': '2px 2px 0px #111111',
+        'brutal-hover': '10px 10px 0px rgb(var(--shadow))',
+        'brutal-active': '2px 2px 0px rgb(var(--shadow))',
       },
       borderWidth: {
         '3': '3px',

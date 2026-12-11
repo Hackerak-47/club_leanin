@@ -199,8 +199,19 @@ public class UserService {
     }
 
     private void syncUserDomains(User user, List<UUID> domainIds, UUID adminId) {
-        studentDomainRepository.deleteByStudentId(user.getId());
-        for (UUID domainId : domainIds.stream().distinct().toList()) {
+        List<UUID> wanted = domainIds.stream().distinct().toList();
+        List<StudentDomain> existing = studentDomainRepository.findByStudentId(user.getId());
+
+        // Remove only what was unticked, so kept assignments are never re-inserted
+        studentDomainRepository.deleteAll(
+            existing.stream().filter(sd -> !wanted.contains(sd.getDomainId())).toList()
+        );
+
+        List<UUID> current = existing.stream().map(StudentDomain::getDomainId).toList();
+        for (UUID domainId : wanted) {
+            if (current.contains(domainId)) {
+                continue;
+            }
             if (!domainRepository.existsById(domainId)) {
                 throw new ResourceNotFoundException("Domain not found: " + domainId);
             }

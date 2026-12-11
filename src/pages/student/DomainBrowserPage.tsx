@@ -181,7 +181,7 @@ export const DomainBrowserPage: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
             {/* Folder Sidebar */}
             <aside className="bg-white border-3 border-dark rounded-2xl shadow-brutal-sm p-4 space-y-2">
-              <div className="flex items-center justify-between px-2 pb-2 border-b border-gray-200">
+              <div className="flex items-center justify-between px-2 pb-2 border-b border-gray-200 dark:border-white/10">
                 <span className="font-poppins font-bold text-sm text-navy">Folders</span>
                 {selectedFolderId && (
                   <button

@@ -68,7 +68,7 @@ export const ResourceViewerModal: React.FC<ResourceViewerModalProps> = ({
             )}
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white"
+              className="p-1.5 rounded-lg bg-[#fff]/10 hover:bg-[#fff]/20 text-white"
               aria-label="Close preview"
             >
               <X size={20} />

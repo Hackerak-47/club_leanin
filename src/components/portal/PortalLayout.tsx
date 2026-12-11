@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useNotifications } from '../../context/NotificationContext';
+import ThemeToggle from '../ThemeToggle';
 import PortalWaveBackdrop from './PortalWaveBackdrop';
 
 interface NavItem {
@@ -145,7 +146,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
 
       {/* Main Content */}
       <div className="portal-theme-content flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#e8ebf0] px-5 sm:px-8 h-16 flex items-center justify-between">
+        <header className="sticky top-0 z-30 bg-white/90 backdrop-blur border-b border-[#e8ebf0] dark:border-white/10 px-5 sm:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
             <button
               className="lg:hidden p-2 border-2 border-dark rounded-lg bg-light-bg text-dark"
@@ -161,6 +162,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
           </div>
 
           <div className="relative flex items-center gap-3">
+            <ThemeToggle />
             <button
               onClick={() => setNotifOpen((prev) => !prev)}
               className="relative p-2.5 rounded-xl border-2 border-dark bg-white hover:bg-light-bg shadow-brutal-sm transition-all"
@@ -187,7 +189,7 @@ export const PortalLayout: React.FC<{ children: React.ReactNode }> = ({ children
                     </button>
                   )}
                 </div>
-                <div className="max-h-96 overflow-y-auto divide-y divide-gray-200">
+                <div className="max-h-96 overflow-y-auto divide-y divide-gray-200 dark:divide-white/10">
                   {items.length === 0 ? (
                     <div className="p-6 text-center text-sm text-body-gray">
                       No notifications yet.

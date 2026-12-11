@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, LogIn, LayoutDashboard } from 'lucide-react';
 import Button from '../components/Button';
+import ThemeToggle from '../components/ThemeToggle';
 import { navLinks } from '../data/content';
 import { useActiveSection } from '../hooks/useScrollReveal';
 import { useAuth } from '../context/AuthContext';
@@ -68,16 +69,20 @@ const Navbar = () => {
             {user ? 'Portal' : 'Login'}
           </Link>
           <Button variant="primary" href="#join" className="text-sm px-4 py-2">Join Us</Button>
+          <ThemeToggle />
         </div>
 
         {/* Mobile Nav Toggle */}
-        <button
-          className="md:hidden z-50 p-2 text-dark focus:outline-none"
-          onClick={() => setMenuOpen(!menuOpen)}
-          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-        >
-          {menuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
+        <div className="md:hidden z-50 flex items-center gap-2">
+          <ThemeToggle />
+          <button
+            className="p-2 text-dark focus:outline-none"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          >
+            {menuOpen ? <X size={28} /> : <Menu size={28} />}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Overlay */}

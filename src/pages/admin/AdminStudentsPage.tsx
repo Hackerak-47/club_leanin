@@ -21,6 +21,10 @@ export const AdminStudentsPage: React.FC = () => {
   const [message, setMessage] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [editDomains, setEditDomains] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+
   const loadData = async (q?: string) => {
     const [u, d] = await Promise.all([adminUserApi.list({ q }), domainApi.listMyDomains()]);
     setUsers(u);
@@ -79,6 +83,29 @@ export const AdminStudentsPage: React.FC = () => {
   const toggleActive = async (u: User) => {
     const updated = await adminUserApi.update(u.id, { active: !u.active });
     setUsers((prev) => prev.map((x) => (x.id === u.id ? updated : x)));
+  };
+
+  const startEditing = (u: User) => {
+    setError(null);
+    setMessage(null);
+    setEditingId(u.id);
+    setEditDomains(u.domainIds);
+  };
+
+  const saveDomains = async (u: User) => {
+    setSaving(true);
+    setError(null);
+    setMessage(null);
+    try {
+      const updated = await adminUserApi.update(u.id, { domainIds: editDomains });
+      setUsers((prev) => prev.map((x) => (x.id === u.id ? updated : x)));
+      setEditingId(null);
+      setMessage(`Domains updated for ${updated.email}.`);
+    } catch (err) {
+      setError(err instanceof ApiClientError ? err.message : 'Failed to update domains');
+    } finally {
+      setSaving(false);
+    }
   };
 
   const domainMap = Object.fromEntries(domains.map((d) => [d.id, d.name]));
@@ -277,7 +304,7 @@ export const AdminStudentsPage: React.FC = () => {
                   <th className="py-2.5 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-200">
+              <tbody className="divide-y divide-gray-200 dark:divide-white/10">
                 {users.map((u) => (
                   <tr key={u.id}>
                     <td className="py-3 pr-4">
@@ -296,9 +323,59 @@ export const AdminStudentsPage: React.FC = () => {
                       </span>
                     </td>
                     <td className="py-3 pr-4 text-xs text-body-gray">
-                      {u.domainIds.length === 0
-                        ? '—'
-                        : u.domainIds.map((id) => domainMap[id] ?? id).join(', ')}
+                      {editingId === u.id ? (
+                        <div className="flex flex-wrap items-center gap-2">
+                          {domains.map((d) => (
+                            <label key={d.id} className="flex items-center gap-1 font-bold text-navy cursor-pointer">
+                              <input
+                                type="checkbox"
+                                className="accent-pink-600"
+                                checked={editDomains.includes(d.id)}
+                                onChange={(e) =>
+                                  setEditDomains((prev) =>
+                                    e.target.checked ? [...prev, d.id] : prev.filter((id) => id !== d.id)
+                                  )
+                                }
+                              />
+                              {d.name}
+                            </label>
+                          ))}
+                          <button
+                            type="button"
+                            disabled={saving}
+                            onClick={() => saveDomains(u)}
+                            className="px-3 py-1 rounded-lg border-2 border-dark font-bold bg-yellow-accent text-dark disabled:opacity-50"
+                          >
+                            {saving ? 'Saving…' : 'Save'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={saving}
+                            onClick={() => setEditingId(null)}
+                            className="font-bold text-pink-brand hover:underline"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <div className="flex items-center gap-2">
+                          <span>
+                            {u.domainIds.length === 0
+                              ? '—'
+                              : u.domainIds.map((id) => domainMap[id] ?? id).join(', ')}
+                          </span>
+                          {u.role === 'STUDENT' && (
+                            <button
+                              type="button"
+                              disabled={saving}
+                              onClick={() => startEditing(u)}
+                              className="font-bold text-pink-brand hover:underline"
+                            >
+                              Edit
+                            </button>
+                          )}
+                        </div>
+                      )}
                     </td>
                     <td className="py-3 pr-4">
                       <span

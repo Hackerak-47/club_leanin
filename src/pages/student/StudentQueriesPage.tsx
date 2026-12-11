@@ -151,7 +151,7 @@ export const StudentQueriesPage: React.FC = () => {
                 </select>
                 <fieldset className="space-y-2">
                   <legend className="mb-2 text-xs font-bold text-navy">Choose domain(s)</legend>
-                  {requestableDomains.length ? requestableDomains.map((d) => <label key={d.id} className="flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm text-navy"><input type="checkbox" checked={requestedDomainIds.includes(d.id)} onChange={(e) => setRequestedDomainIds((current) => e.target.checked ? [...current, d.id] : current.filter((id) => id !== d.id))} className="accent-pink-600" />{d.name}</label>) : <p className="text-xs text-body-gray">{requestedAction === 'ADD' ? 'You already have access to every active domain.' : 'You have no assigned domains to remove.'}</p>}
+                  {requestableDomains.length ? requestableDomains.map((d) => <label key={d.id} className="flex items-center gap-2 rounded-lg border border-gray-200 dark:border-white/10 px-3 py-2 text-sm text-navy"><input type="checkbox" checked={requestedDomainIds.includes(d.id)} onChange={(e) => setRequestedDomainIds((current) => e.target.checked ? [...current, d.id] : current.filter((id) => id !== d.id))} className="accent-pink-600" />{d.name}</label>) : <p className="text-xs text-body-gray">{requestedAction === 'ADD' ? 'You already have access to every active domain.' : 'You have no assigned domains to remove.'}</p>}
                 </fieldset>
                 <textarea required minLength={5} maxLength={3700} rows={3} value={requestReason} onChange={(e) => setRequestReason(e.target.value)} placeholder="Why would you like this change?" className="w-full px-3 py-2 border-2 border-dark rounded-xl text-sm text-dark resize-none" />
               </> : <>
@@ -222,7 +222,7 @@ export const StudentQueriesPage: React.FC = () => {
               </div>
             ) : (
               <div className="space-y-5">
-                <div className="border-b-2 border-gray-200 pb-4">
+                <div className="border-b-2 border-gray-200 dark:border-white/10 pb-4">
                   <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="text-xs font-bold px-2.5 py-1 rounded bg-light-bg border border-dark text-navy">
                       {selected.domainName}
@@ -251,7 +251,7 @@ export const StudentQueriesPage: React.FC = () => {
                       <div
                         key={r.id}
                         className={`p-4 rounded-xl border-2 border-dark ${
-                          r.senderRole === 'ADMIN' ? 'bg-light-bg' : 'bg-gray-50'
+                          r.senderRole === 'ADMIN' ? 'bg-light-bg' : 'bg-gray-50 dark:bg-[#fff]/5'
                         }`}
                       >
                         <div className="flex items-center justify-between text-xs font-bold text-navy mb-1">
@@ -273,7 +273,7 @@ export const StudentQueriesPage: React.FC = () => {
                   )}
                 </div>
 
-                <form onSubmit={handleReply} className="pt-3 border-t border-gray-200 flex gap-2">
+                <form onSubmit={handleReply} className="pt-3 border-t border-gray-200 dark:border-white/10 flex gap-2">
                   <input
                     type="text"
                     value={replyText}

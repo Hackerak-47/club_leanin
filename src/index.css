@@ -4,13 +4,54 @@
 
 /* ===== Base Styles ===== */
 @layer base {
+  :root {
+    color-scheme: light;
+    --page: 255 255 255;
+    --surface: 255 255 255;
+    --surface-tint: 255 240 242;
+    --text-heading: 26 26 46;
+    --text-strong: 17 17 17;
+    --text-body: 74 85 104;
+    --line: 17 17 17;
+    --shadow: 17 17 17;
+  }
+
+  :root.dark {
+    color-scheme: dark;
+    --page: 18 18 28;
+    --surface: 28 28 42;
+    --surface-tint: 40 31 48;
+    --text-heading: 241 240 247;
+    --text-strong: 250 250 252;
+    --text-body: 186 188 204;
+    --line: 125 120 150;
+    --shadow: 0 0 0;
+  }
+
+  .dark input,
+  .dark textarea,
+  .dark select {
+    background-color: rgb(var(--surface));
+  }
+
+  /* Bright accent fills keep dark text and outlines in both themes */
+  .dark .bg-yellow-accent,
+  .dark .bg-blue-accent,
+  .dark .bg-coral {
+    --text-heading: 26 26 46;
+    --text-strong: 17 17 17;
+    --text-body: 45 55 72;
+    --line: 17 17 17;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: 'Inter', sans-serif;
   }
 
   body {
-    @apply text-body-gray bg-white antialiased;
+    @apply text-body-gray antialiased;
+    background-color: rgb(var(--page));
   }
 
   /* Respect reduced motion preference */
@@ -36,7 +77,7 @@
     position: relative;
     isolation: isolate;
     min-height: 100vh;
-    background: #fff;
+    background: rgb(var(--page));
   }
 
   .scroll-wave-scene {
@@ -44,7 +85,7 @@
     z-index: 0;
     inset: 0;
     overflow: hidden;
-    background: #fff;
+    background: rgb(var(--page));
     pointer-events: none;
   }
 
@@ -65,7 +106,7 @@
     z-index: -1;
     inset: -1.5rem -1.75rem;
     border-radius: 2rem;
-    background: radial-gradient(ellipse at 42% 48%, rgba(255, 255, 255, 0.98) 0%, rgba(255, 255, 255, 0.94) 66%, rgba(255, 255, 255, 0) 100%);
+    background: radial-gradient(ellipse at 42% 48%, rgb(var(--page) / 0.98) 0%, rgb(var(--page) / 0.94) 66%, rgb(var(--page) / 0) 100%);
     pointer-events: none;
   }
 
@@ -92,11 +133,11 @@
   }
 
   .site-wave-pink-section {
-    background-color: rgba(255, 240, 242, 0.82);
+    background-color: rgb(var(--surface-tint) / 0.82);
   }
 
   .site-wave-white-section {
-    background-color: rgba(255, 255, 255, 0.82);
+    background-color: rgb(var(--page) / 0.82);
   }
 
   .site-wave-dark-section {
@@ -108,6 +149,14 @@
     isolation: isolate;
     overflow-x: clip;
     background: linear-gradient(135deg, #fffafb 0%, #fff4f6 52%, #fffafb 100%);
+  }
+
+  .dark .portal-theme-shell {
+    background: rgb(var(--page));
+  }
+
+  .dark .scroll-wave-canvas {
+    opacity: 0.35;
   }
 
   .portal-wave-backdrop {
@@ -268,7 +317,7 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #FFF0F2;
+  background: rgb(var(--surface-tint));
 }
 
 ::-webkit-scrollbar-thumb {

@@ -116,6 +116,12 @@ export const teamMembers = [
     image: "/images/board members/pr head.jpeg",
     linkedin: "",
   },
+  {
+    name: "[SMGD Head Name]",
+    role: "SMGD Head",
+    image: "/images/board members/smgd.jpeg",
+    linkedin: "",
+  },
 ];
 
 // ---------- FAQ ----------

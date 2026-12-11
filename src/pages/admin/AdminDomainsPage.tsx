@@ -166,7 +166,7 @@ export const AdminDomainsPage: React.FC = () => {
                         handleToggleActive(d);
                       }}
                       className={`text-[11px] font-bold px-2 py-0.5 rounded border border-dark ${
-                        d.active ? 'bg-pink-brand/15 text-pink-brand' : 'bg-gray-200 text-dark'
+                        d.active ? 'bg-pink-brand/15 text-pink-brand' : 'bg-gray-200 dark:bg-[#fff]/10 text-dark'
                       }`}
                     >
                       {d.active ? 'Active' : 'Archived'}
@@ -186,7 +186,7 @@ export const AdminDomainsPage: React.FC = () => {
               <p className="text-sm text-body-gray">Select or create a domain to manage student access.</p>
             ) : (
               <div className="space-y-6">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-200 pb-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-gray-200 dark:border-white/10 pb-4">
                   <div>
                     <h2 className="font-poppins text-xl font-bold text-navy">{selectedDomain.name}</h2>
                     <p className="text-sm text-body-gray">{selectedDomain.description || 'No description'}</p>
@@ -229,7 +229,7 @@ export const AdminDomainsPage: React.FC = () => {
                   {members.length === 0 ? (
                     <p className="text-sm text-body-gray">No students assigned to this domain yet.</p>
                   ) : (
-                    <div className="divide-y divide-gray-200 border-2 border-dark rounded-xl overflow-hidden">
+                    <div className="divide-y divide-gray-200 dark:divide-white/10 border-2 border-dark rounded-xl overflow-hidden">
                       {members.map((m) => (
                         <div key={m.studentId} className="p-3.5 flex items-center justify-between gap-3 bg-white">
                           <div className="min-w-0">

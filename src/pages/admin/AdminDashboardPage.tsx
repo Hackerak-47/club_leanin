@@ -148,7 +148,7 @@ export const AdminDashboardPage: React.FC = () => {
                 {data.topResources.length === 0 ? (
                   <p className="text-sm text-body-gray">No views or downloads recorded in the last 30 days.</p>
                 ) : (
-                  <div className="divide-y divide-gray-200">
+                  <div className="divide-y divide-gray-200 dark:divide-white/10">
                     {data.topResources.map((item) => (
                       <div key={item.resourceId} className="py-3 flex items-center justify-between gap-3">
                         <div className="flex items-center gap-3 min-w-0">
@@ -167,7 +167,7 @@ export const AdminDashboardPage: React.FC = () => {
                     ))}
                   </div>
                 )}
-                <p className="mt-4 border-t border-gray-200 pt-3 text-xs leading-5 text-body-gray">
+                <p className="mt-4 border-t border-gray-200 dark:border-white/10 pt-3 text-xs leading-5 text-body-gray">
                   An access counts one student opening a material or downloading a file. Totals cover the last 30 days.
                 </p>
               </div>

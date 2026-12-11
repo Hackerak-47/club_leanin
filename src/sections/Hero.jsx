@@ -115,7 +115,7 @@ const Hero = () => {
                   key={i}
                   onClick={() => goTo(i)}
                   className={`w-2 h-2 rounded-full border border-white transition-all duration-300
-                    ${i === current ? 'bg-white scale-125' : 'bg-white/40 hover:bg-white/70'}`}
+                    ${i === current ? 'bg-[#fff] scale-125' : 'bg-[#fff]/40 hover:bg-[#fff]/70'}`}
                   aria-label={`Go to slide ${i + 1}`}
                 />
               ))}
